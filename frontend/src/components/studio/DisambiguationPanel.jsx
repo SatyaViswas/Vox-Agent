@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { AlertTriangle, CheckCircle2, Loader2, Mic, Sparkles, Volume2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Loader2, Mic, Volume2 } from "lucide-react";
 
 export function paramKey(param) {
   return `${param.step_number}::${param.parameter_key}`;
@@ -259,13 +259,13 @@ export default function DisambiguationPanel({
         <button
           onClick={onUpdate}
           disabled={!canUpdate}
-          className={`flex items-center gap-1.5 rounded-lg text-white text-sm font-medium px-4 py-2 transition-colors shrink-0 ${
+          className={`flex items-center gap-1.5 rounded-full text-white text-[12.5px] font-medium px-4 py-2 transition-colors shrink-0 cursor-pointer ${
             resolved
               ? "bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40"
-              : "bg-amber-500 hover:bg-amber-600 disabled:opacity-40 disabled:cursor-not-allowed"
+              : "bg-[#1a1718] dark:bg-white dark:text-[#111317] hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
           }`}
         >
-          {resolved ? <CheckCircle2 size={14} /> : <Sparkles size={14} />}
+          <CheckCircle2 size={14} strokeWidth={1.6} />
           <span>{resolved ? "Save Updates" : t("disambiguation.updateBlueprint")}</span>
         </button>
       </div>

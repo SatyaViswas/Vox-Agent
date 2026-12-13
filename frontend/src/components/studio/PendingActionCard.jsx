@@ -82,7 +82,7 @@ export default function PendingActionCard({
   };
 
   return (
-    <div className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4 md:p-5 shadow-[0_0_30px_rgba(245,158,11,0.08)]">
+    <div className="glass-panel rounded-2xl border-amber-500/35 bg-amber-500/[0.06] dark:bg-amber-500/[0.08] p-4 md:p-4.5">
       <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-medium text-sm mb-1">
         <AlertTriangle size={16} className="shrink-0" />
         {t("pendingAction.needsInput")}
@@ -103,7 +103,7 @@ export default function PendingActionCard({
       </div>
 
       {json && (
-        <div className="mb-3 bg-slate-900/5 dark:bg-black/20 p-2 rounded-lg text-xs font-mono text-slate-600 dark:text-slate-300 overflow-x-auto">
+        <div className="mb-3 bg-black/[0.04] dark:bg-black/25 p-2.5 rounded-xl text-[12px] font-mono text-[#4a4e57] dark:text-slate-300 overflow-x-auto border border-black/[0.06] dark:border-white/[0.06]">
           <pre>{JSON.stringify(json, null, 2)}</pre>
         </div>
       )}
@@ -204,11 +204,10 @@ export default function PendingActionCard({
               type="button"
               onClick={toggleVoice}
               disabled={busy || isProcessing}
-              className={`flex items-center gap-1.5 rounded-xl text-sm font-semibold px-3.5 py-3 sm:py-2 transition-all active:scale-95 ${
-                isRecording
+              className={`flex items-center gap-1.5 rounded-xl text-sm font-semibold px-3.5 py-3 sm:py-2 transition-all active:scale-95 ${isRecording
                   ? "bg-red-500 hover:bg-red-600 text-white animate-pulse shadow-md"
                   : "bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-200 border border-amber-400/50"
-              }`}
+                }`}
               title="Speak 'Approve' or 'Reject' with Gnani Prisma"
             >
               {isProcessing ? (
@@ -243,11 +242,10 @@ export default function PendingActionCard({
               type="button"
               onClick={toggleVoice}
               disabled={busy || isProcessing}
-              className={`flex items-center gap-1.5 rounded-lg text-sm font-medium px-3 py-2 transition-all active:scale-95 ${
-                isRecording
+              className={`flex items-center gap-1.5 rounded-lg text-sm font-medium px-3 py-2 transition-all active:scale-95 ${isRecording
                   ? "bg-red-500 hover:bg-red-600 text-white animate-pulse shadow-md"
                   : "bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-200 border border-amber-400/50"
-              }`}
+                }`}
               title="Speak your choice with Gnani Prisma"
             >
               {isProcessing ? (
@@ -282,21 +280,19 @@ export default function PendingActionCard({
               onChange={(e) => setAnswer(e.target.value)}
               placeholder={isRecording ? "Listening via Gnani Prisma... Speak now" : t("pendingAction.answerPlaceholder")}
               disabled={busy || isProcessing}
-              className={`flex-1 rounded-xl border bg-white/70 dark:bg-black/20 px-3.5 py-2.5 text-sm outline-none focus:ring-2 disabled:opacity-60 transition-colors ${
-                isRecording
+              className={`flex-1 rounded-xl border bg-white/70 dark:bg-black/20 px-3.5 py-2.5 text-sm outline-none focus:ring-2 disabled:opacity-60 transition-colors ${isRecording
                   ? "border-amber-500 ring-2 ring-amber-400/50 bg-amber-500/10 text-amber-900 dark:text-amber-100"
                   : "border-amber-400/40 focus:ring-amber-400/50"
-              }`}
+                }`}
             />
             <button
               type="button"
               onClick={toggleVoice}
               disabled={busy || isProcessing}
-              className={`flex items-center gap-1.5 rounded-xl text-sm font-semibold px-3.5 py-2.5 transition-all shrink-0 active:scale-95 ${
-                isRecording
+              className={`flex items-center gap-1.5 rounded-xl text-sm font-semibold px-3.5 py-2.5 transition-all shrink-0 active:scale-95 ${isRecording
                   ? "bg-red-500 hover:bg-red-600 text-white animate-pulse shadow-md"
                   : "bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-200 border border-amber-400/50"
-              }`}
+                }`}
               title="Speak your answer with Gnani Prisma STT"
             >
               {isProcessing ? (

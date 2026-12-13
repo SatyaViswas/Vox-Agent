@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { AlertCircle, CheckCircle2, GitBranch, Loader2, Mic, MinusCircle, PlayCircle, Radio, RefreshCw, SendHorizontal, Sparkles, Workflow } from "lucide-react";
+import { AlertCircle, CheckCircle2, GitBranch, Loader2, Mic, MinusCircle, PlayCircle, Radio, RefreshCw, SendHorizontal, Workflow } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useSpeechRecognition } from "../hooks/useSpeechRecognition";
 import { useVoiceFeedback } from "../hooks/useVoiceFeedback";
@@ -11,6 +11,7 @@ import { translateText } from "../api/translate";
 import { resolveDisambiguation } from "../api/voice";
 import { needsTranslation } from "../lib/textLanguage";
 import VoiceLanguagePicker from "../components/shared/VoiceLanguagePicker";
+import VoxLogo from "../components/shared/VoxLogo";
 import VoiceFeedbackBar from "../components/studio/VoiceFeedbackBar";
 import {
   approvePendingAction,
@@ -213,7 +214,7 @@ export default function AgentStudio() {
     setRefreshingRepos(true);
     return getLocalGitRepos()
       .then((res) => setLocalRepos(res?.repositories || []))
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setRefreshingRepos(false));
   }, []);
 
@@ -326,10 +327,10 @@ export default function AgentStudio() {
               entryStatus === "error"
                 ? "failed"
                 : entryStatus === "skipped"
-                ? "skipped"
-                : entryStatus === "needs_input"
-                ? "needs_input"
-                : "success";
+                  ? "skipped"
+                  : entryStatus === "needs_input"
+                    ? "needs_input"
+                    : "success";
           }
         });
       }
@@ -376,14 +377,14 @@ export default function AgentStudio() {
         speak(
           failedStr
             ? t(
-                "spoken.executionFailedAtStep",
-                { step: failedStr },
-                `The workflow encountered an error at Step ${failedStr}.`
-              )
+              "spoken.executionFailedAtStep",
+              { step: failedStr },
+              `The workflow encountered an error at Step ${failedStr}.`
+            )
             : t(
-                "spoken.executionFailed",
-                "The workflow encountered an error during execution."
-              ),
+              "spoken.executionFailed",
+              "The workflow encountered an error during execution."
+            ),
           { force: true }
         );
       }
@@ -627,10 +628,10 @@ export default function AgentStudio() {
                 entryStatus === "error"
                   ? "failed"
                   : entryStatus === "skipped"
-                  ? "skipped"
-                  : entryStatus === "needs_input"
-                  ? "needs_input"
-                  : "success";
+                    ? "skipped"
+                    : entryStatus === "needs_input"
+                      ? "needs_input"
+                      : "success";
               updatedStatuses[entry.step] = mappedStatus;
               if (entryStatus === "skipped" && entry.result?.reason) {
                 updatedSkipReasons[entry.step] = entry.result.reason;
@@ -1030,10 +1031,10 @@ export default function AgentStudio() {
         if (res?.is_valid === false) {
           speak(
             res.spoken_acknowledgement ||
-              t(
-                "spoken.couldNotExtract",
-                "I didn't quite catch the specific detail for that. Could you please state it again?"
-              ),
+            t(
+              "spoken.couldNotExtract",
+              "I didn't quite catch the specific detail for that. Could you please state it again?"
+            ),
             {
               onEnd: () => {
                 startVoiceClarificationRef.current?.(targetedParamKey || null);
@@ -1071,9 +1072,9 @@ export default function AgentStudio() {
             const nextParam = remainingParams[0];
             const nextPrompt = nextParam
               ? ` ${t("spoken.specifyParam", {
-                  param: nextParam.label || nextParam.parameter_key,
-                  defaultValue: `Please specify ${nextParam.label || nextParam.parameter_key}.`,
-                })}`
+                param: nextParam.label || nextParam.parameter_key,
+                defaultValue: `Please specify ${nextParam.label || nextParam.parameter_key}.`,
+              })}`
               : ` ${t("spoken.provideRemaining", "Please provide the remaining details.")}`;
 
             speak(`${res.spoken_acknowledgement || "<happy> Got it."}${nextPrompt}`, {
@@ -1329,16 +1330,16 @@ export default function AgentStudio() {
     runStatus === "saving"
       ? t("studio.saving")
       : runStatus === "starting"
-      ? t("studio.starting")
-      : runStatus === "running"
-      ? t("studio.running")
-      : runStatus === "needs_input"
-      ? t("studio.waitingOnAnswer")
-      : runStatus === "listening"
-      ? t("studio.listeningForEvents")
-      : blockedByRequiredApps
-      ? t("studio.connectAppsFirst")
-      : t("studio.saveAndRun");
+        ? t("studio.starting")
+        : runStatus === "running"
+          ? t("studio.running")
+          : runStatus === "needs_input"
+            ? t("studio.waitingOnAnswer")
+            : runStatus === "listening"
+              ? t("studio.listeningForEvents")
+              : blockedByRequiredApps
+                ? t("studio.connectAppsFirst")
+                : t("studio.saveAndRun");
 
   return (
     <div className="flex flex-col gap-4 md:gap-5 max-w-7xl mx-auto">
@@ -1455,12 +1456,14 @@ export default function AgentStudio() {
           2. DESKTOP-NATIVE INTERFACE (>= md)
           Streamlined dual-column studio view for widescreen displays
           ───────────────────────────────────────────────────────────── */}
-      <div className="hidden md:flex flex-col gap-5">
+      <div className="hidden md:flex flex-col gap-4 max-w-[1360px] mx-auto w-full">
         {/* Header bar */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">{t("studio.title")}</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t("studio.subtitle")}</p>
+            <h2 className="text-[20px] font-normal tracking-[-0.02em] text-[#1a1718] dark:text-slate-100">
+              {t("studio.title")}
+            </h2>
+            <p className="text-[13px] text-[#686d76] dark:text-slate-400 mt-0.5">{t("studio.subtitle")}</p>
           </div>
           <div className="flex items-center gap-2 ml-auto">
             {blueprint && (
@@ -1468,17 +1471,17 @@ export default function AgentStudio() {
                 type="button"
                 onClick={() => setUpdateModalOpen(true)}
                 disabled={planning || isRunning}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-500/10 hover:bg-brand-500/20 text-brand-600 dark:text-brand-300 border border-brand-500/20 text-sm font-semibold transition-all active:scale-95 shadow-2xs"
+                className="flex items-center gap-1.5 px-3.5 min-h-[34px] rounded-full glass text-[#1a1718] dark:text-slate-200 hover:border-[#9abce8] text-[12px] font-medium transition-all active:scale-95 cursor-pointer"
                 title="Open popup to update workflow with new steps"
               >
-                <Sparkles size={14} className="text-brand-500" />
+                <Workflow size={13} strokeWidth={1.6} className="text-[#2b6aa3] dark:text-[#7cc2ec]" />
                 <span>{t("studio.updateWorkflow", "Update Steps")}</span>
               </button>
             )}
             {(blueprint || prompt || logs.length > 0) && (
               <button
                 onClick={handleResetStudio}
-                className="text-sm font-medium text-slate-500 hover:text-red-500 dark:text-slate-400 dark:hover:text-red-400 transition-colors px-3 py-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20"
+                className="text-[12px] font-medium text-[#686d76] hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400 transition-colors px-3 min-h-[34px] rounded-full hover:bg-red-500/10 cursor-pointer"
               >
                 {t("studio.clear")}
               </button>
@@ -1486,152 +1489,164 @@ export default function AgentStudio() {
           </div>
         </div>
 
-        {/* Desktop Streamlined Prompt Bar */}
-        <form onSubmit={handleTextSubmit} className="glass-panel flex items-center gap-2 p-2 pl-4 relative z-20">
-          <SendHorizontal size={18} className="text-slate-400 shrink-0" />
-          <input
-            value={
-              isRecording || speechProcessing
-                ? (interimTranscript ? `${prompt ? prompt + " " : ""}${interimTranscript}` : prompt)
-                : prompt
-            }
-            onChange={(e) => setPrompt(e.target.value)}
-            type="text"
-            placeholder={t("studio.promptPlaceholder")}
-            disabled={isRecording || speechProcessing}
-            className="flex-1 bg-transparent outline-none text-base placeholder:text-slate-400 dark:placeholder:text-slate-500 disabled:opacity-60"
-          />
-          <VoiceLanguagePicker value={voiceLanguage.speechCode} onChange={setVoiceLanguage} className="shrink-0" />
-          <button
-            type="button"
-            onClick={toggleRecording}
-            disabled={!speechSupported || speechProcessing}
-            aria-pressed={isRecording}
-            aria-label={t("voice.toggleRecording")}
-            title={speechSupported ? "Speak prompt with Gnani Prisma v3.0" : t("voice.notSupported")}
-            className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors shrink-0 disabled:opacity-30 disabled:cursor-not-allowed ${
-              isRecording
-                ? "bg-red-500 text-white animate-pulse"
-                : speechProcessing
-                ? "bg-amber-500 text-white"
-                : "bg-slate-900/5 dark:bg-white/5 text-slate-500 hover:text-brand-500"
-            }`}
-          >
-            {speechProcessing ? <Loader2 size={18} className="animate-spin" /> : <Mic size={18} />}
-          </button>
-          <button
-            type="submit"
-            disabled={planning || !prompt.trim() || isRecording || speechProcessing}
-            className="flex items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 disabled:opacity-50 text-white text-sm font-medium px-5 py-2.5 transition-colors shrink-0"
-          >
-            {planning && <Loader2 size={15} className="animate-spin" />}
-            {planning ? t("studio.generating") : blueprint ? t("studio.updatePlan", "Update Plan") : t("studio.generate")}
-          </button>
-        </form>
-
-        {speechDetectedLanguage && !isRecording && (
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium px-2 -mt-2">
-            <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
-              <Sparkles size={12} className="text-brand-500 shrink-0" />
-              <span>
-                Gnani Prisma v3.0:{" "}
-                <span className="font-semibold uppercase tracking-wider">{speechDetectedLanguage}</span> (Code-Mix)
-              </span>
+        {/* Desktop Streamlined Frosted Command Deck Well */}
+        <section className="surface-well p-4 flex flex-col gap-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="section-eyebrow">Command Deck</span>
+            <span className="text-[11px] font-mono text-[#7a7f88] dark:text-slate-400">
+              {selectedRepo === "auto" ? "repo: auto-detect" : `repo: ${selectedRepo}`}
             </span>
-            {speechBoostInfo?.userEntitiesBoosted > 0 ? (
-              <span
-                className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shadow-sm"
-                title={`Context boosted with vault entities: ${speechBoostInfo.keytermsApplied?.join(", ")}`}
-              >
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          </div>
+
+          <form
+            onSubmit={handleTextSubmit}
+            className="glass-panel flex items-center gap-2 p-1.5 pl-4 relative z-20 focus-within:border-[#7fb5e8] dark:focus-within:border-[#46a5d8]/50 transition-all"
+          >
+            <SendHorizontal size={16} strokeWidth={1.6} className="text-[#7a7f88] shrink-0" />
+            <input
+              value={
+                isRecording || speechProcessing
+                  ? (interimTranscript ? `${prompt ? prompt + " " : ""}${interimTranscript}` : prompt)
+                  : prompt
+              }
+              onChange={(e) => setPrompt(e.target.value)}
+              type="text"
+              placeholder={t("studio.promptPlaceholder")}
+              disabled={isRecording || speechProcessing}
+              className="flex-1 bg-transparent outline-none text-[14px] text-[#1a1718] dark:text-slate-100 placeholder:text-[#8b9099] dark:placeholder:text-slate-500 disabled:opacity-60"
+            />
+            <VoiceLanguagePicker value={voiceLanguage.speechCode} onChange={setVoiceLanguage} className="shrink-0" />
+            <button
+              type="button"
+              onClick={toggleRecording}
+              disabled={!speechSupported || speechProcessing}
+              aria-pressed={isRecording}
+              aria-label={t("voice.toggleRecording")}
+              title={speechSupported ? "Speak prompt with Gnani Prisma v3.0" : t("voice.notSupported")}
+              className={`flex items-center justify-center w-9 h-9 rounded-full transition-colors shrink-0 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer ${isRecording
+                  ? "bg-red-500 text-white animate-pulse"
+                  : speechProcessing
+                    ? "bg-amber-500 text-white"
+                    : "bg-black/[0.04] dark:bg-white/[0.06] text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white"
+                }`}
+            >
+              {speechProcessing ? <Loader2 size={16} className="animate-spin" /> : <Mic size={16} strokeWidth={1.6} />}
+            </button>
+            <button
+              type="submit"
+              disabled={planning || !prompt.trim() || isRecording || speechProcessing}
+              className="flex items-center gap-2 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 disabled:opacity-45 text-white dark:text-[#111317] text-[12.5px] font-medium px-4 min-h-[38px] transition-all shrink-0 cursor-pointer"
+            >
+              {planning && <Loader2 size={14} className="animate-spin" />}
+              <span>{planning ? t("studio.generating") : blueprint ? t("studio.updatePlan", "Update Plan") : t("studio.generate")}</span>
+              {!planning && <span className="w-1.5 h-1.5 rounded-full bg-[#7ec8f2] dark:bg-[#2b6aa3]" />}
+            </button>
+          </form>
+
+          {speechDetectedLanguage && !isRecording && (
+            <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium px-1 -mt-1">
+              <span className="flex items-center gap-1.5 text-[#2b6aa3] dark:text-[#7cc2ec]">
+                <VoxLogo size={13} className="shrink-0" />
                 <span>
-                  Context Boosted ({speechBoostInfo.userEntitiesBoosted} Vault Entities
-                  {speechBoostInfo.keytermsApplied?.length ? `: ${speechBoostInfo.keytermsApplied.slice(0, 3).join(", ")}...` : ""})
+                  Gnani Prisma v3.0:{" "}
+                  <span className="font-semibold uppercase tracking-wider">{speechDetectedLanguage}</span> (Code-Mix)
                 </span>
               </span>
-            ) : (
-              <span
-                className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-500/5 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/10"
-                title="Gnani Prisma v3.0 automation keyterms active"
-              >
-                <span>Domain Keyterms Active</span>
-              </span>
-            )}
-          </div>
-        )}
+              {speechBoostInfo?.userEntitiesBoosted > 0 ? (
+                <span
+                  className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
+                  title={`Context boosted with vault entities: ${speechBoostInfo.keytermsApplied?.join(", ")}`}
+                >
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  <span>
+                    Context Boosted ({speechBoostInfo.userEntitiesBoosted} Vault Entities
+                    {speechBoostInfo.keytermsApplied?.length ? `: ${speechBoostInfo.keytermsApplied.slice(0, 3).join(", ")}...` : ""})
+                  </span>
+                </span>
+              ) : (
+                <span
+                  className="flex items-center gap-1 px-2.5 py-0.5 rounded-full glass text-[#686d76] dark:text-slate-400"
+                  title="Gnani Prisma v3.0 automation keyterms active"
+                >
+                  <span>Domain Keyterms Active</span>
+                </span>
+              )}
+            </div>
+          )}
 
-        <VoiceFeedbackBar
-          enabled={ttsEnabled}
-          onToggleEnabled={setTtsEnabled}
-          voice={ttsVoice}
-          onVoiceChange={setTtsVoice}
-          isPlaying={ttsPlaying}
-          isLoading={ttsLoading}
-          onStop={stopSpeaking}
-        />
+          <VoiceFeedbackBar
+            enabled={ttsEnabled}
+            onToggleEnabled={setTtsEnabled}
+            voice={ttsVoice}
+            onVoiceChange={setTtsVoice}
+            isPlaying={ttsPlaying}
+            isLoading={ttsLoading}
+            onStop={stopSpeaking}
+          />
 
-        {!blueprint && !planning && (
-          <div className="flex flex-col gap-2.5 pt-1 pb-1">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
-                <Sparkles size={13} className="text-brand-500" />
-                <span>Quick Presets & Developer Automations</span>
+          {!blueprint && !planning && (
+            <div className="flex flex-col gap-2.5 pt-0.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div className="section-eyebrow flex items-center gap-1.5">
+                  <VoxLogo size={12} className="text-[#2b6aa3] dark:text-[#7cc2ec]" />
+                  <span>Quick Presets & Developer Automations</span>
+                </div>
+                <div className="flex items-center gap-1.5 text-[12px]">
+                  <GitBranch size={13} strokeWidth={1.6} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <span className="text-[#686d76] dark:text-slate-400 font-medium">Target Repo:</span>
+                  <select
+                    value={selectedRepo}
+                    onChange={(e) => handleSelectRepoChange(e.target.value)}
+                    className="rounded-full glass px-3 py-1 text-[12px] font-medium text-[#1a1718] dark:text-slate-200 outline-none focus:border-[#46a5d8] cursor-pointer"
+                  >
+                    <option value="auto">Auto-detect (from prompt)</option>
+                    <option value="local">All Local Repos (local)</option>
+                    {localRepos.map((repo) => (
+                      <option key={repo.path} value={repo.name}>
+                        {repo.name} {repo.branch ? `(${repo.branch})` : ""} {repo.changes_count > 0 ? `• ${repo.changes_count} changed` : ""}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={refreshLocalRepos}
+                    disabled={refreshingRepos}
+                    title="Rescan local repositories"
+                    className="p-1.5 rounded-full glass text-[#5c616b] dark:text-slate-400 hover:text-[#1a1718] dark:hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    <RefreshCw size={12} strokeWidth={1.6} className={refreshingRepos ? "animate-spin" : ""} />
+                  </button>
+                </div>
               </div>
-              <div className="flex items-center gap-1.5 text-xs">
-                <GitBranch size={13} className="text-emerald-500 shrink-0" />
-                <span className="text-slate-500 dark:text-slate-400 font-medium">Target Repo:</span>
-                <select
-                  value={selectedRepo}
-                  onChange={(e) => handleSelectRepoChange(e.target.value)}
-                  className="rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 px-2 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 outline-none focus:border-emerald-500/50 cursor-pointer"
-                >
-                  <option value="auto">Auto-detect (from prompt)</option>
-                  <option value="local">All Local Repos (local)</option>
-                  {localRepos.map((repo) => (
-                    <option key={repo.path} value={repo.name}>
-                      {repo.name} {repo.branch ? `(${repo.branch})` : ""} {repo.changes_count > 0 ? `• ${repo.changes_count} changed` : ""}
-                    </option>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  onClick={refreshLocalRepos}
-                  disabled={refreshingRepos}
-                  title="Rescan local repositories"
-                  className="p-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/10 transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  <RefreshCw size={12} className={refreshingRepos ? "animate-spin" : ""} />
-                </button>
+              <div className="flex flex-wrap gap-2">
+                {STUDIO_QUICK_PROMPTS.map((item, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      setPrompt(item.text);
+                      handleGenerate(item.text);
+                    }}
+                    className="px-3 py-1.5 rounded-full text-[12px] font-medium glass text-[#4a4e57] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white hover:border-[#9abce8] dark:hover:border-white/25 transition-all text-left flex items-center gap-1.5 active:scale-95 cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
+                ))}
               </div>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {STUDIO_QUICK_PROMPTS.map((item, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => {
-                    setPrompt(item.text);
-                    handleGenerate(item.text);
-                  }}
-                  className="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100/80 hover:bg-brand-50 dark:bg-white/5 dark:hover:bg-brand-500/15 text-slate-700 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-300 border border-slate-200/80 dark:border-white/10 hover:border-brand-500/30 transition-all text-left flex items-center gap-1.5 active:scale-95 cursor-pointer shadow-2xs"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+          )}
+        </section>
 
         {speechError && (
-          <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 flex items-center gap-2 text-sm text-amber-700 dark:text-amber-400">
-            <AlertCircle size={16} className="shrink-0" />
+          <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 flex items-center gap-2 text-[13px] text-amber-800 dark:text-amber-300">
+            <AlertCircle size={15} className="shrink-0" />
             {speechError}
           </div>
         )}
 
         {planError && (
-          <div className="rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 flex items-center gap-2 text-sm text-red-600 dark:text-red-400">
-            <AlertCircle size={16} className="shrink-0" />
+          <div className="rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-2.5 flex items-center gap-2 text-[13px] text-red-700 dark:text-red-400">
+            <AlertCircle size={15} className="shrink-0" />
             {planError}
           </div>
         )}
@@ -1686,13 +1701,13 @@ export default function AgentStudio() {
           const pushTargetBranch = (gitPushStep?.parameters?.branch || "").toLowerCase();
           const isDirectProtectedPush = Boolean(gitPushStep) && (pushTargetBranch === "main" || pushTargetBranch === "master");
           return (
-            <div className="glass-panel px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 border-emerald-500/20 bg-emerald-500/[0.03]">
-              <div className="flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                <GitBranch size={15} className="text-emerald-500 shrink-0" />
+            <div className="glass-panel px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 border-emerald-500/25 bg-emerald-500/[0.03]">
+              <div className="flex items-center gap-2 text-[12px] font-medium text-emerald-700 dark:text-emerald-300">
+                <GitBranch size={14} strokeWidth={1.6} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>Target Local Repository:</span>
                 {isDirectProtectedPush && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[11px] font-semibold">
-                    ⚠️ Direct push to {pushTargetBranch}
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 text-[11px] font-medium">
+                    Direct push to {pushTargetBranch}
                   </span>
                 )}
               </div>
@@ -1700,7 +1715,7 @@ export default function AgentStudio() {
                 <select
                   value={selectedRepo}
                   onChange={(e) => handleSelectRepoChange(e.target.value)}
-                  className="rounded-lg bg-white dark:bg-slate-900 border border-emerald-500/30 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500/30 cursor-pointer"
+                  className="rounded-full bg-white/80 dark:bg-[#161920] border border-emerald-500/30 px-3 py-1 text-[12px] font-medium text-[#1a1718] dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500/25 cursor-pointer"
                 >
                   <option value="auto">
                     Auto-detected ({blueprint.steps.find((s) => s.route === "git_client" || s.route === "deploy_client")?.parameters?.repository || "Select Repository"})
@@ -1717,9 +1732,9 @@ export default function AgentStudio() {
                   onClick={refreshLocalRepos}
                   disabled={refreshingRepos}
                   title="Rescan local repositories"
-                  className="p-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 border border-emerald-500/30 transition-colors cursor-pointer disabled:opacity-50"
+                  className="p-1.5 rounded-full bg-white/80 dark:bg-[#161920] hover:bg-black/[0.04] dark:hover:bg-white/10 text-[#5c616b] dark:text-slate-400 border border-emerald-500/30 transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  <RefreshCw size={13} className={refreshingRepos ? "animate-spin" : ""} />
+                  <RefreshCw size={12} className={refreshingRepos ? "animate-spin" : ""} />
                 </button>
               </div>
             </div>
@@ -1727,135 +1742,142 @@ export default function AgentStudio() {
         })()}
 
         {blueprint && (
-          <div className="glass-panel p-4 flex items-center justify-between gap-3 shadow-sm">
-            <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+          <div className="glass-panel px-4 py-3 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 text-[13px] text-[#1a1718] dark:text-slate-200 min-w-0">
               <div className="flex items-center gap-2 truncate">
-                <Sparkles size={16} className="text-brand-500 shrink-0" />
-                <span className="font-semibold truncate max-w-[260px]">{blueprint.title}</span>
+                <VoxLogo size={15} className="text-[#2b6aa3] dark:text-[#7cc2ec] shrink-0" />
+                <span className="font-medium truncate max-w-[280px]">{blueprint.title}</span>
               </div>
-              <div className="w-px h-4 bg-slate-200 dark:bg-white/10 mx-2" />
-              <label className="flex items-center gap-1.5 cursor-pointer hover:text-brand-600 transition-colors text-xs whitespace-nowrap">
+              <div className="w-px h-4 bg-black/[0.08] dark:bg-white/10 mx-1.5" />
+              <label className="flex items-center gap-1.5 cursor-pointer hover:text-[#1a1718] dark:hover:text-white transition-colors text-[12px] whitespace-nowrap">
                 <input
                   type="checkbox"
                   checked={requireApproval}
                   onChange={(e) => setRequireApproval(e.target.checked)}
-                  className="w-4 h-4 rounded text-brand-500 bg-slate-100 border-slate-300 dark:border-slate-600 dark:bg-slate-700 focus:ring-brand-500 focus:ring-2 cursor-pointer"
+                  className="w-3.5 h-3.5 rounded accent-[#2b6aa3] cursor-pointer"
                 />
-                <span className="text-slate-600 dark:text-slate-300">{t("studio.requireApproval")}</span>
+                <span className="text-[#5c616b] dark:text-slate-300">{t("studio.requireApproval")}</span>
               </label>
             </div>
 
-            <div className="flex items-center gap-2.5 justify-end">
+            <div className="flex items-center gap-2 justify-end shrink-0">
               {runStatus === "success" && (
                 Object.values(stepStatuses || {}).includes("skipped") ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-500/15 text-slate-700 dark:text-slate-300 border border-slate-400/30">
-                    <MinusCircle size={13} className="text-slate-400 shrink-0" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-slate-500/10 text-slate-700 dark:text-slate-300 border border-slate-400/25">
+                    <MinusCircle size={12} className="text-slate-400 shrink-0" />
                     Finished (step skipped)
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-                    <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+                    <CheckCircle2 size={12} className="text-emerald-600 shrink-0" />
                     Completed
                   </span>
                 )
               )}
-              {runError && <span className="text-xs text-red-500 truncate max-w-[150px]">{runError}</span>}
-              {agentId && <span className="text-xs text-slate-400 font-mono">#{agentId.slice(0, 8)}</span>}
+              {runError && <span className="text-[12px] text-red-600 dark:text-red-400 truncate max-w-[160px]">{runError}</span>}
+              {agentId && <span className="text-[11.5px] text-[#7a7f88] font-mono">#{agentId.slice(0, 8)}</span>}
               <button
                 type="button"
                 onClick={() => setUpdateModalOpen(true)}
                 disabled={blockedByDisambiguation || isRunning || planning}
-                className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-white/10 transition-colors shadow-2xs active:scale-95 cursor-pointer"
+                className="flex items-center gap-1.5 px-3.5 min-h-[36px] rounded-full glass text-[#1a1718] dark:text-slate-200 hover:border-[#9abce8] text-[12px] font-medium transition-all active:scale-95 cursor-pointer disabled:opacity-40"
                 title="Open popup to update workflow with text or voice"
               >
-                <Sparkles size={14} className="text-brand-500" />
+                <Workflow size={13} strokeWidth={1.6} className="text-[#2b6aa3] dark:text-[#7cc2ec]" />
                 <span>{t("studio.updateWorkflow", "Update Steps")}</span>
               </button>
               <button
                 onClick={handleSaveAndRun}
                 disabled={blockedByDisambiguation || blockedByRequiredApps || isRunning}
-                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-fuchsia-500 hover:shadow-lg hover:shadow-brand-500/30 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold px-5 py-2.5 transition-all active:scale-95 shadow-md"
+                className="flex items-center justify-center gap-2 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-white dark:text-[#111317] text-[12.5px] font-medium px-4.5 min-h-[36px] transition-all active:scale-95 cursor-pointer"
               >
-                {isRunning ? <Loader2 size={16} className="animate-spin" /> : <PlayCircle size={16} />}
+                {isRunning ? <Loader2 size={14} className="animate-spin" /> : <PlayCircle size={14} strokeWidth={1.6} />}
                 <span>{runButtonLabel}</span>
+                {!isRunning && <span className="w-1.5 h-1.5 rounded-full bg-[#7ec8f2] dark:bg-[#2b6aa3]" />}
               </button>
             </div>
           </div>
         )}
 
-        {/* Dual-column grid on desktop */}
-        <div className="grid grid-cols-5 gap-5">
-          <div className="col-span-3 glass-panel p-5 min-h-[420px] flex flex-col">
-            <div className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 mb-4">
-              <Workflow size={16} className="text-brand-500" />
-              {t("studio.visualBlueprint")}
-            </div>
-            {planning ? (
-              <div className="flex-1 space-y-3 animate-pulse">
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="flex gap-4">
-                    <div className="w-10 h-10 rounded-full bg-slate-300/50 dark:bg-white/10 shrink-0" />
-                    <div className="flex-1 h-20 rounded-xl bg-slate-300/40 dark:bg-white/5" />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <BlueprintFlow
-                blueprint={blueprint}
-                stepStatuses={stepStatuses}
-                stepSkipReasons={stepSkipReasons}
-                onOpenUpdateModal={() => setUpdateModalOpen(true)}
-                planning={planning}
-              />
+        {/* Dual-column 3:2 Bento Split inside Workspace Well */}
+        <section className="surface-well p-4 flex flex-col gap-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="section-eyebrow">Workflow Blueprint & Live Telemetry</span>
+            {blueprint && (
+              <span className="text-[11px] font-mono text-[#686d76] dark:text-slate-400">
+                {blueprint.steps?.length || 0} steps
+              </span>
             )}
           </div>
-
-          <div className="col-span-2 glass-panel p-5 min-h-[420px] flex flex-col">
-            <div className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 mb-4">
-              <Radio size={16} className="text-brand-500" />
-              {t("studio.liveTelemetry")}
+          <div className="grid grid-cols-5 gap-4">
+            <div className="col-span-3 glass-panel p-5 min-h-[440px] flex flex-col">
+              <div className="flex items-center gap-2 text-[13.5px] font-medium text-[#1a1718] dark:text-slate-200 mb-4">
+                <Workflow size={15} strokeWidth={1.6} className="text-[#2b6aa3] dark:text-[#7cc2ec]" />
+                {t("studio.visualBlueprint")}
+              </div>
+              {planning ? (
+                <div className="flex-1 space-y-3 animate-pulse">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="flex gap-3.5">
+                      <div className="w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/10 shrink-0" />
+                      <div className="flex-1 h-20 rounded-xl bg-black/[0.04] dark:bg-white/5" />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <BlueprintFlow
+                  blueprint={blueprint}
+                  stepStatuses={stepStatuses}
+                  stepSkipReasons={stepSkipReasons}
+                  onOpenUpdateModal={() => setUpdateModalOpen(true)}
+                  planning={planning}
+                />
+              )}
             </div>
-            <TelemetryPanel runStatus={runStatus} logs={logs} />
+
+            <div className="col-span-2 glass-panel p-5 min-h-[440px] flex flex-col">
+              <div className="flex items-center gap-2 text-[13.5px] font-medium text-[#1a1718] dark:text-slate-200 mb-3">
+                <Radio size={15} strokeWidth={1.6} className="text-[#2b6aa3] dark:text-[#7cc2ec]" />
+                {t("studio.liveTelemetry")}
+              </div>
+              <TelemetryPanel runStatus={runStatus} logs={logs} />
+            </div>
           </div>
-        </div>
+        </section>
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
           3. BLUR LOADING SCREEN FOR WORKFLOW UPDATES & GENERATION
-          Full-viewport backdrop blur modal with pulsing AI indicator
-          indicating workflow is being updated until the new one appears.
           ───────────────────────────────────────────────────────────── */}
       {planning && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950/60 dark:bg-black/75 backdrop-blur-md p-4 animate-fade-in">
-          <div className="relative max-w-sm w-full mx-auto p-6 rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/80 dark:border-white/15 shadow-2xl flex flex-col items-center text-center">
-            {/* Glowing Pulsing Icon Ring */}
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/30 dark:bg-black/65 backdrop-blur-md p-4 animate-fade-in">
+          <div className="relative max-w-sm w-full mx-auto p-6 glass-panel shadow-2xl flex flex-col items-center text-center">
             <div className="relative mb-4 flex items-center justify-center">
-              <div className="absolute w-16 h-16 rounded-full bg-brand-500/20 animate-ping opacity-75" />
-              <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
-                <Sparkles size={26} className="animate-pulse" />
+              <div className="absolute w-14 h-14 rounded-full bg-[#46a5d8]/20 animate-ping opacity-60" />
+              <div className="relative w-12 h-12 rounded-full bg-[#1a1718] dark:bg-white flex items-center justify-center text-white dark:text-[#111317]">
+                <VoxLogo size={22} />
               </div>
             </div>
 
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h3 className="text-[16px] font-medium text-[#1a1718] dark:text-white">
               {blueprint
                 ? t("studio.updatingWorkflowTitle", "Updating Workflow...")
                 : t("studio.generatingWorkflowTitle", "Generating Workflow...")}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-xs leading-relaxed">
+            <p className="text-[12.5px] text-[#686d76] dark:text-slate-400 mt-1.5 max-w-xs leading-relaxed">
               {blueprint
                 ? t(
-                    "studio.updatingWorkflowDesc",
-                    "Analyzing your amendment, synthesizing new steps, and regenerating execution flow with AI..."
-                  )
+                  "studio.updatingWorkflowDesc",
+                  "Analyzing your amendment, synthesizing new steps, and regenerating execution flow with AI..."
+                )
                 : t(
-                    "studio.generatingWorkflowDesc",
-                    "Formulating automation blueprint, connecting tools, and setting up parameters..."
-                  )}
+                  "studio.generatingWorkflowDesc",
+                  "Formulating automation blueprint, connecting tools, and setting up parameters..."
+                )}
             </p>
 
-            {/* Pulsing Step Synthesis Badge */}
-            <div className="mt-5 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[11px] font-medium text-slate-600 dark:text-slate-300">
-              <Loader2 size={13} className="animate-spin text-brand-500" />
+            <div className="mt-5 flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-[11.5px] font-medium text-[#4a4e57] dark:text-slate-300">
+              <Loader2 size={13} className="animate-spin text-[#2b6aa3] dark:text-[#7cc2ec]" />
               <span>{t("studio.synthesizingSteps", "Synthesizing step dependencies & params")}</span>
             </div>
           </div>

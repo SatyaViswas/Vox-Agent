@@ -102,7 +102,7 @@ export default function ApiAppsTab() {
       .then((res) => {
         setConnections(Object.fromEntries((res?.connections || []).map((c) => [c.slug, c])));
       })
-      .catch(() => {});
+      .catch(() => { });
   }, [userId]);
 
   useEffect(() => {
@@ -305,119 +305,128 @@ export default function ApiAppsTab() {
   }, [apps, connections]);
 
   return (
-    <div className="flex flex-col gap-3.5">
-      {/* Full-width Search Input with Gnani Prisma Voice Recognition */}
-      <div className="relative flex items-center w-full">
-        <Search size={18} className="absolute left-3.5 text-slate-400 pointer-events-none" />
-        <input
-          value={query}
-          onChange={(e) => handleSearchChange(e.target.value)}
-          placeholder={
-            isVoiceSearching
-              ? interimTranscript || "Listening... Say 'Google Sheets' or 'Connected'"
-              : t("vault.apiAppsTab.searchPlaceholder")
-          }
-          className={`w-full rounded-2xl border bg-white/70 dark:bg-black/20 pl-10 pr-24 py-3 text-xs sm:text-sm outline-none transition-all shadow-xs ${
-            isVoiceSearching
-              ? "border-emerald-500 ring-2 ring-emerald-500/30 text-emerald-600 dark:text-emerald-400"
-              : "border-slate-300/70 dark:border-white/15 focus:ring-2 focus:ring-brand-400/50"
-          }`}
-        />
-        <div className="absolute right-2 flex items-center gap-1">
-          {query && (
-            <button
-              onClick={handleClearSearch}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 active:scale-95 transition-all"
-              aria-label="Clear search"
-            >
-              <X size={15} />
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => toggleVoiceSearch()}
-            className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all active:scale-95 touch-manipulation ${
-              isVoiceSearching
-                ? "bg-emerald-500 text-white animate-pulse shadow-sm shadow-emerald-500/40"
-                : isVoiceProcessing
-                ? "bg-brand-500/20 text-brand-500"
-                : "text-slate-500 hover:text-brand-500 hover:bg-slate-900/5 dark:hover:bg-white/5"
-            }`}
-            title="Voice search apps with Gnani Prisma"
-            aria-label="Voice search apps"
-          >
-            {isVoiceProcessing ? (
-              <Loader2 size={16} className="animate-spin text-brand-500" />
-            ) : (
-              <Mic size={17} className={isVoiceSearching ? "animate-bounce" : ""} />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Pinned "My Connected Apps" Quick Ribbon (if any apps are connected) */}
-      {connectedAppsList.length > 0 && (
-        <div className="flex flex-col gap-1.5 pt-1">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 px-1">
-            <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
-              <span>Active Integrations ({connectedAppsList.length})</span>
+    <div className="flex flex-col gap-5">
+      {/* Discovery & Filter Controls Well */}
+      <section className="surface-well p-4 flex flex-col gap-3">
+        <div className="flex items-center justify-between px-1">
+          <span className="section-eyebrow">Search & Filter Integrations</span>
+          {connectedCount > 0 && (
+            <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
+              {connectedCount} connected
             </span>
-            <button
-              onClick={() => setSelectedCategory("connected")}
-              className="text-brand-500 hover:underline flex items-center gap-0.5"
-            >
-              <span>View all</span>
-              <ChevronRight size={13} />
-            </button>
-          </div>
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-            {connectedAppsList.map((app) => (
+          )}
+        </div>
+
+        {/* Full-width Search Input with Gnani Prisma Voice Recognition */}
+        <div className="relative flex items-center w-full">
+          <Search size={16} strokeWidth={1.6} className="absolute left-3.5 text-[#7a7f88] pointer-events-none z-10" />
+          <input
+            value={query}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            placeholder={
+              isVoiceSearching
+                ? interimTranscript || "Listening... Say 'Google Sheets' or 'Connected'"
+                : t("vault.apiAppsTab.searchPlaceholder")
+            }
+            className={`w-full rounded-2xl glass-panel pl-10 pr-24 py-2.5 text-[13.5px] outline-none transition-all min-h-[44px] ${isVoiceSearching
+              ? "border-emerald-500 ring-2 ring-emerald-500/25 text-emerald-700 dark:text-emerald-400"
+              : "focus:border-[#7fb5e8] dark:focus:border-[#46a5d8]/50"
+              }`}
+          />
+          <div className="absolute right-2 flex items-center gap-1">
+            {query && (
               <button
-                key={app.slug}
-                onClick={() => {
-                  setQuery(app.name);
-                  fetchCatalog(app.name);
-                }}
-                className="flex items-center gap-2 rounded-xl glass-panel px-3 py-1.5 border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10 active:scale-95 transition-all shrink-0 touch-manipulation"
+                onClick={handleClearSearch}
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[#7a7f88] hover:text-[#1a1718] dark:hover:text-slate-200 active:scale-95 transition-all cursor-pointer"
+                aria-label="Clear search"
               >
-                <AppIcon app={app} className="w-5 h-5 rounded-lg" />
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">{app.name}</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <X size={15} strokeWidth={1.6} />
               </button>
-            ))}
+            )}
+            <button
+              type="button"
+              onClick={() => toggleVoiceSearch()}
+              className={`w-8.5 h-8.5 rounded-full flex items-center justify-center transition-all active:scale-95 touch-manipulation cursor-pointer ${isVoiceSearching
+                ? "bg-emerald-500 text-white animate-voice-glow"
+                : isVoiceProcessing
+                  ? "bg-[#dceefb] text-[#2b6aa3]"
+                  : "text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
+                }`}
+              title="Voice search apps with Gnani Prisma"
+              aria-label="Voice search apps"
+            >
+              {isVoiceProcessing ? (
+                <Loader2 size={15} className="animate-spin text-[#2b6aa3]" />
+              ) : (
+                <Mic size={15} strokeWidth={1.6} />
+              )}
+            </button>
           </div>
         </div>
-      )}
 
-      {/* Swipeable Category Filter Pills */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-        {VAULT_CATEGORIES.map((cat) => {
-          const isSelected = selectedCategory === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`shrink-0 flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all active:scale-95 touch-manipulation min-h-[36px] ${
-                isSelected
-                  ? "bg-brand-500 text-white shadow-sm shadow-brand-500/25"
-                  : "bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:bg-brand-500/10"
-              }`}
-            >
-              {cat.id === "connected" && (
-                <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? "bg-white" : "bg-emerald-500"} inline-block animate-pulse`} />
-              )}
-              <span>{cat.label}</span>
-              {cat.id === "connected" && connectedCount > 0 && (
-                <span className={`text-[10px] font-mono px-1 rounded-full ${isSelected ? "bg-white/20 text-white" : "text-emerald-500"}`}>
-                  {connectedCount}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
+        {/* Pinned "My Connected Apps" Quick Ribbon */}
+        {connectedAppsList.length > 0 && (
+          <div className="flex flex-col gap-1.5 pt-0.5">
+            <div className="flex items-center justify-between text-[12px] font-medium text-[#5c616b] dark:text-slate-300 px-1">
+              <span className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
+                <span>Active Integrations ({connectedAppsList.length})</span>
+              </span>
+              <button
+                onClick={() => setSelectedCategory("connected")}
+                className="text-[#2b6aa3] dark:text-[#7cc2ec] hover:underline flex items-center gap-0.5 cursor-pointer"
+              >
+                <span>View all</span>
+                <ChevronRight size={13} />
+              </button>
+            </div>
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+              {connectedAppsList.map((app) => (
+                <button
+                  key={app.slug}
+                  onClick={() => {
+                    setQuery(app.name);
+                    fetchCatalog(app.name);
+                  }}
+                  className="flex items-center gap-2 rounded-full glass px-3 py-1 border-emerald-500/25 hover:border-emerald-500/45 active:scale-95 transition-all shrink-0 touch-manipulation cursor-pointer"
+                >
+                  <AppIcon app={app} className="w-4 h-4 rounded-md" />
+                  <span className="text-[12px] font-medium text-[#1a1718] dark:text-slate-200">{app.name}</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Category Filter Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          {VAULT_CATEGORIES.map((cat) => {
+            const isSelected = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`shrink-0 flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-all active:scale-95 touch-manipulation min-h-[34px] cursor-pointer ${isSelected
+                  ? "bg-[#1a1718] dark:bg-white text-white dark:text-[#111317]"
+                  : "glass text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white"
+                  }`}
+              >
+                {cat.id === "connected" && (
+                  <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? "bg-emerald-400" : "bg-emerald-500"} inline-block`} />
+                )}
+                <span>{cat.label}</span>
+                {cat.id === "connected" && connectedCount > 0 && (
+                  <span className={`text-[10.5px] font-mono tabular-nums px-1 rounded-full ${isSelected ? "opacity-80" : "text-emerald-600 dark:text-emerald-400"}`}>
+                    {connectedCount}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {(error || catalogError) && (
         <div className="rounded-2xl border border-red-400/40 bg-red-400/10 px-4 py-3 flex items-center gap-2 text-xs sm:text-sm text-red-600 dark:text-red-400 animate-fadeIn">
@@ -433,16 +442,16 @@ export default function ApiAppsTab() {
           <span>{t("vault.apiAppsTab.loadingCatalog")}</span>
         </div>
       ) : filteredApps.length === 0 ? (
-        <div className="glass-panel rounded-3xl p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-3 border border-slate-200/70 dark:border-white/10 shadow-sm">
-          <div className="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center mb-1">
-            <Search size={26} />
+        <div className="glass-panel p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-3">
+          <div className="w-12 h-12 rounded-full bg-[#e7f2fb] dark:bg-[#46a5d8]/15 text-[#2b6aa3] dark:text-[#7cc2ec] flex items-center justify-center mb-1">
+            <Search size={20} strokeWidth={1.6} />
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-800 dark:text-white">
+          <h3 className="text-[16px] font-medium text-[#1a1718] dark:text-white">
             {query ? `No apps matching "${query}"` : t("vault.apiAppsTab.noMatch")}
           </h3>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
+          <p className="text-[13px] text-[#686d76] dark:text-slate-400 max-w-md">
             {query
-              ? "Try checking your spelling or speak another tool name with the 🎙️ mic."
+              ? "Try checking your spelling or speak another tool name with the voice mic."
               : "No tools match this category filter. Try selecting 'All Apps'."}
           </p>
           {(query || selectedCategory !== "all") && (
@@ -452,7 +461,7 @@ export default function ApiAppsTab() {
                 setSelectedCategory("all");
                 fetchCatalog("");
               }}
-              className="mt-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 text-xs font-semibold hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all"
+              className="mt-2 px-4 py-2 rounded-full border border-black/[0.1] dark:border-white/[0.15] text-[12px] font-medium hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-95 transition-all cursor-pointer"
             >
               Reset Filters
             </button>
@@ -477,114 +486,120 @@ export default function ApiAppsTab() {
           </div>
 
           {/* Desktop Responsive Grid Feed (>= sm) */}
-          <div className="hidden sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            {filteredApps.map((app) => {
-              const connected = isConnected(app);
-              const noAuthNeeded = isNoAuthAlways(app);
-              const connecting = connectingSlug === app.slug;
-              return (
-                <div
-                  key={app.slug}
-                  className="glass-panel rounded-2xl p-4 flex flex-col justify-between gap-3.5 border border-slate-200/70 dark:border-white/10 shadow-xs hover:border-brand-500/40 transition-all hover:shadow-sm"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <AppIcon app={app} className="w-10 h-10 shrink-0" />
-                      <div className="min-w-0">
-                        <p className="font-semibold text-xs sm:text-sm truncate text-slate-800 dark:text-slate-100">
-                          {app.name}
-                        </p>
-                        <p className="text-[11px] text-slate-400 capitalize truncate">
-                          {app.category || "Tool"}
-                        </p>
+          <section className="hidden sm:flex flex-col gap-3">
+            <div className="flex items-center justify-between px-1">
+              <span className="section-eyebrow">Integration Catalog</span>
+              <span className="text-[11px] font-mono text-[#7a7f88] dark:text-slate-400">
+                {filteredApps.length} apps
+              </span>
+            </div>
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+              {filteredApps.map((app) => {
+                const connected = isConnected(app);
+                const noAuthNeeded = isNoAuthAlways(app);
+                const connecting = connectingSlug === app.slug;
+                return (
+                  <div
+                    key={app.slug}
+                    className="glass-panel glass-card-hover p-4 flex flex-col justify-between gap-3.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <AppIcon app={app} className="w-9 h-9 shrink-0" />
+                        <div className="min-w-0">
+                          <p className="font-medium text-[13.5px] truncate text-[#1a1718] dark:text-slate-100">
+                            {app.name}
+                          </p>
+                          <p className="text-[11.5px] text-[#686d76] dark:text-slate-400 capitalize truncate">
+                            {app.category || "Tool"}
+                          </p>
+                        </div>
                       </div>
+
+                      <span
+                        className={`inline-flex items-center gap-1 text-[10.5px] font-medium shrink-0 px-2 py-0.5 rounded-full ${connected || noAuthNeeded
+                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
+                          : "bg-black/[0.04] dark:bg-white/[0.06] text-[#686d76] dark:text-slate-400"
+                          }`}
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${connected || noAuthNeeded ? "bg-emerald-500" : "bg-slate-400"
+                            }`}
+                        />
+                        <span>
+                          {connected
+                            ? t("vault.apiAppsTab.connected")
+                            : noAuthNeeded
+                              ? t("vault.apiAppsTab.alwaysAvailable")
+                              : t("vault.apiAppsTab.notConnected")}
+                        </span>
+                      </span>
                     </div>
 
-                    <span
-                      className={`inline-flex items-center gap-1.5 text-[10px] font-semibold shrink-0 px-2 py-0.5 rounded-full ${
-                        connected || noAuthNeeded
-                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-                          : "bg-slate-200/50 dark:bg-white/5 text-slate-500 dark:text-slate-400"
-                      }`}
-                    >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          connected || noAuthNeeded ? "bg-emerald-500" : "bg-slate-400"
-                        }`}
-                      />
-                      <span>
-                        {connected
-                          ? t("vault.apiAppsTab.connected")
-                          : noAuthNeeded
-                          ? t("vault.apiAppsTab.alwaysAvailable")
-                          : t("vault.apiAppsTab.notConnected")}
-                      </span>
-                    </span>
-                  </div>
-
-                  <div className="pt-1">
-                    {noAuthNeeded ? (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-2 bg-slate-100/60 dark:bg-white/5 rounded-xl font-medium">
-                        {t("vault.apiAppsTab.noConnectionNeeded")}
-                      </p>
-                    ) : connected ? (
-                      <div className="flex items-center gap-1.5">
+                    <div className="pt-0.5">
+                      {noAuthNeeded ? (
+                        <p className="text-[12px] text-[#686d76] dark:text-slate-400 text-center py-2 bg-black/[0.03] dark:bg-white/[0.04] rounded-full font-medium">
+                          {t("vault.apiAppsTab.noConnectionNeeded")}
+                        </p>
+                      ) : connected ? (
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            disabled
+                            className="flex-1 flex items-center justify-center gap-1.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[12px] font-medium min-h-[36px] border border-emerald-500/20"
+                          >
+                            <CheckCircle2 size={13} strokeWidth={1.6} />
+                            <span>{t("vault.apiAppsTab.connected")}</span>
+                          </button>
+                          <button
+                            onClick={() => handleChangeAccount(app)}
+                            disabled={connecting}
+                            title={t("vault.apiAppsTab.changeAccountTitle", { name: app.name })}
+                            className="w-9 h-9 flex items-center justify-center rounded-full border border-black/[0.09] dark:border-white/[0.12] text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] disabled:opacity-60 transition-colors shrink-0 active:scale-95 touch-manipulation cursor-pointer"
+                            aria-label="Change account"
+                          >
+                            {connecting ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} strokeWidth={1.6} />}
+                          </button>
+                          <button
+                            onClick={() => handleDisconnect(app)}
+                            disabled={connecting}
+                            title={t("vault.apiAppsTab.disconnectAccountTitle", { name: app.name })}
+                            className="w-9 h-9 flex items-center justify-center rounded-full border border-red-400/40 text-red-600 dark:text-red-400 hover:bg-red-500/10 disabled:opacity-60 transition-colors shrink-0 active:scale-95 touch-manipulation cursor-pointer"
+                            aria-label="Disconnect account"
+                          >
+                            {connecting ? <Loader2 size={14} className="animate-spin" /> : <Unplug size={14} strokeWidth={1.6} />}
+                          </button>
+                        </div>
+                      ) : (
                         <button
-                          disabled
-                          className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold min-h-[42px] border border-emerald-500/20"
-                        >
-                          <CheckCircle2 size={14} />
-                          <span>{t("vault.apiAppsTab.connected")}</span>
-                        </button>
-                        <button
-                          onClick={() => handleChangeAccount(app)}
+                          onClick={() => handleConnect(app)}
                           disabled={connecting}
-                          title={t("vault.apiAppsTab.changeAccountTitle", { name: app.name })}
-                          className="w-11 h-11 flex items-center justify-center rounded-xl border border-slate-300/70 dark:border-white/15 text-slate-500 hover:text-brand-500 hover:bg-slate-900/5 dark:hover:bg-white/5 disabled:opacity-60 transition-colors shrink-0 active:scale-95 touch-manipulation"
-                          aria-label="Change account"
+                          className="w-full flex items-center justify-center gap-2 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 disabled:opacity-60 text-white dark:text-[#111317] text-[12.5px] font-medium min-h-[36px] active:scale-[0.98] transition-all touch-manipulation cursor-pointer"
                         >
-                          {connecting ? <Loader2 size={15} className="animate-spin" /> : <RefreshCw size={15} />}
+                          {connecting ? (
+                            <>
+                              <Loader2 size={14} className="animate-spin" />
+                              <span>{t("vault.apiAppsTab.connecting")}</span>
+                            </>
+                          ) : (
+                            <span>{t("vault.apiAppsTab.connectOneClick")}</span>
+                          )}
                         </button>
-                        <button
-                          onClick={() => handleDisconnect(app)}
-                          disabled={connecting}
-                          title={t("vault.apiAppsTab.disconnectAccountTitle", { name: app.name })}
-                          className="w-11 h-11 flex items-center justify-center rounded-xl border border-red-300/70 dark:border-red-500/20 text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 disabled:opacity-60 transition-colors shrink-0 active:scale-95 touch-manipulation"
-                          aria-label="Disconnect account"
-                        >
-                          {connecting ? <Loader2 size={15} className="animate-spin" /> : <Unplug size={15} />}
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        onClick={() => handleConnect(app)}
-                        disabled={connecting}
-                        className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-indigo-600 hover:from-brand-600 hover:to-indigo-700 disabled:opacity-60 text-white text-xs sm:text-sm font-semibold min-h-[42px] shadow-sm shadow-brand-500/25 active:scale-[0.98] transition-all touch-manipulation"
-                      >
-                        {connecting ? (
-                          <>
-                            <Loader2 size={15} className="animate-spin" />
-                            <span>{t("vault.apiAppsTab.connecting")}</span>
-                          </>
-                        ) : (
-                          <span>{t("vault.apiAppsTab.connectOneClick")}</span>
-                        )}
-                      </button>
-                    )}
+                      )}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </section>
 
           {nextCursor && (
             <div className="flex justify-center pt-2">
               <button
                 onClick={handleLoadMore}
                 disabled={loadingMore}
-                className="flex items-center justify-center gap-2 rounded-2xl border border-slate-300/70 dark:border-white/15 text-xs sm:text-sm font-semibold px-8 py-3 text-slate-700 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 disabled:opacity-60 transition-all active:scale-95 shadow-xs touch-manipulation min-h-[44px]"
+                className="flex items-center justify-center gap-2 rounded-full glass text-[12.5px] font-medium px-7 py-2.5 text-[#1a1718] dark:text-slate-200 hover:border-[#9abce8] disabled:opacity-60 transition-all active:scale-95 touch-manipulation min-h-[38px] cursor-pointer"
               >
-                {loadingMore && <Loader2 size={16} className="animate-spin text-brand-500" />}
+                {loadingMore && <Loader2 size={15} className="animate-spin text-[#2b6aa3]" />}
                 <span>{loadingMore ? t("common.loading") : t("vault.apiAppsTab.loadMore")}</span>
               </button>
             </div>

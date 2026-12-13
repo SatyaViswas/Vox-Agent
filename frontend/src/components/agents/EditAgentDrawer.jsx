@@ -188,10 +188,10 @@ export default function EditAgentDrawer({ agent, onClose, onSave }) {
                 <button
                   key={p.value}
                   onClick={() => setSchedule((s) => ({ ...s, preset: p.value }))}
-                  className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                  className={`rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
                     schedule.preset === p.value
-                      ? "bg-brand-500 text-white"
-                      : "border border-slate-300/70 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5"
+                      ? "bg-[#dceefb]/90 dark:bg-[#46a5d8]/20 text-[#1e5587] dark:text-[#8fd0f5] border border-[#b9cef8] dark:border-[#46a5d8]/30"
+                      : "border border-black/[0.08] dark:border-white/[0.1] text-[#5c616b] dark:text-slate-300 hover:bg-black/[0.03] dark:hover:bg-white/[0.05]"
                   }`}
                 >
                   {t(p.labelKey)}
@@ -256,9 +256,9 @@ export default function EditAgentDrawer({ agent, onClose, onSave }) {
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex items-center justify-center gap-2 rounded-lg bg-brand-500 hover:bg-brand-600 disabled:opacity-60 text-white text-sm font-medium py-2.5 transition-colors"
+            className="flex items-center justify-center gap-2 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 disabled:opacity-60 text-white dark:text-[#111317] text-[13px] font-medium py-2.5 transition-all cursor-pointer"
           >
-            {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
+            {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} strokeWidth={1.6} />}
             {saving ? t("editAgent.saving") : t("editAgent.saveChanges")}
           </button>
         </div>

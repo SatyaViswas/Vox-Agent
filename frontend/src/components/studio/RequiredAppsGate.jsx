@@ -139,26 +139,26 @@ export default function RequiredAppsGate({ requiredApps, userId, onStatusChange 
 
   return (
     <div className="glass-panel p-4 flex flex-col gap-3">
-      <div className="flex items-center gap-2 text-sm font-medium">
-        <Plug size={16} className="text-brand-500" />
+      <div className="flex items-center gap-2 text-[13.5px] font-medium text-[#1a1718] dark:text-slate-100">
+        <Plug size={15} strokeWidth={1.6} className="text-[#2b6aa3] dark:text-[#7cc2ec]" />
         {t("requiredApps.title")}
       </div>
 
       {error && (
-        <div className="rounded-lg border border-red-400/40 bg-red-400/10 px-3 py-2 flex items-center gap-2 text-xs text-red-600 dark:text-red-400">
+        <div className="rounded-xl border border-red-400/40 bg-red-400/10 px-3 py-2 flex items-center gap-2 text-xs text-red-600 dark:text-red-400">
           <AlertCircle size={14} className="shrink-0" />
           {error}
         </div>
       )}
       {connectError && (
-        <div className="rounded-lg border border-red-400/40 bg-red-400/10 px-3 py-2 flex items-center gap-2 text-xs text-red-600 dark:text-red-400">
+        <div className="rounded-xl border border-red-400/40 bg-red-400/10 px-3 py-2 flex items-center gap-2 text-xs text-red-600 dark:text-red-400">
           <AlertCircle size={14} className="shrink-0" />
           {connectError}
         </div>
       )}
 
       {apps === null ? (
-        <div className="flex items-center gap-2 text-xs text-slate-400">
+        <div className="flex items-center gap-2 text-xs text-[#686d76] dark:text-slate-400">
           <Loader2 size={13} className="animate-spin" />
           {t("requiredApps.checkingConnections")}
         </div>
@@ -169,11 +169,11 @@ export default function RequiredAppsGate({ requiredApps, userId, onStatusChange 
             return (
               <div
                 key={a.app}
-                className="flex items-center justify-between gap-3 rounded-lg border border-slate-300/60 dark:border-white/10 px-3 py-2"
+                className="flex items-center justify-between gap-3 rounded-xl border border-black/[0.07] dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.02] px-3.5 py-2"
               >
                 <span
-                  className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-                    a.connected ? "text-emerald-600 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400"
+                  className={`inline-flex items-center gap-2 text-[12.5px] font-medium ${
+                    a.connected ? "text-emerald-700 dark:text-emerald-400" : "text-[#4a4e57] dark:text-slate-300"
                   }`}
                 >
                   <span className={`w-1.5 h-1.5 rounded-full ${a.connected ? "bg-emerald-500" : "bg-amber-500"}`} />
@@ -181,21 +181,21 @@ export default function RequiredAppsGate({ requiredApps, userId, onStatusChange 
                 </span>
 
                 {a.connected ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400">
-                    <CheckCircle2 size={12} />
+                  <span className="inline-flex items-center gap-1 text-[11.5px] font-medium text-emerald-700 dark:text-emerald-400">
+                    <CheckCircle2 size={13} strokeWidth={1.6} />
                     {a.builtin || a.no_auth_required ? t("requiredApps.alwaysAvailable") : t("requiredApps.connected")}
                   </span>
                 ) : a.connect_via === "telegram_personal" ? (
                   <Link
                     to="/vault"
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-500 hover:text-brand-600"
+                    className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#2b6aa3] dark:text-[#7cc2ec] hover:underline"
                   >
                     {t("requiredApps.connectInVault")} <ExternalLink size={11} />
                   </Link>
                 ) : a.connect_via === "telegram_bot" ? (
                   <button
                     onClick={() => setTelegramTarget({ mode: "bot" })}
-                    className="flex items-center gap-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-[11px] font-medium px-3 py-1.5 transition-colors"
+                    className="flex items-center gap-1.5 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 text-white dark:text-[#111317] text-[11.5px] font-medium px-3.5 py-1.5 transition-all cursor-pointer"
                   >
                     {t("requiredApps.connect")}
                   </button>
@@ -217,14 +217,14 @@ export default function RequiredAppsGate({ requiredApps, userId, onStatusChange 
                         ],
                       })
                     }
-                    className="flex items-center gap-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-[11px] font-medium px-3 py-1.5 transition-colors"
+                    className="flex items-center gap-1.5 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 text-white dark:text-[#111317] text-[11.5px] font-medium px-3.5 py-1.5 transition-all cursor-pointer"
                   >
                     {t("requiredApps.connect")}
                   </button>
                 ) : a.connect_via === "browser_vault" ? (
                   <button
                     onClick={() => setPortalTarget({ app: a.app })}
-                    className="flex items-center gap-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-[11px] font-medium px-3 py-1.5 transition-colors"
+                    className="flex items-center gap-1.5 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 text-white dark:text-[#111317] text-[11.5px] font-medium px-3.5 py-1.5 transition-all cursor-pointer"
                   >
                     {t("requiredApps.connect")}
                   </button>
@@ -232,7 +232,7 @@ export default function RequiredAppsGate({ requiredApps, userId, onStatusChange 
                   <button
                     onClick={() => handleConnect(a)}
                     disabled={connecting}
-                    className="flex items-center gap-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 disabled:opacity-60 text-white text-[11px] font-medium px-3 py-1.5 transition-colors"
+                    className="flex items-center gap-1.5 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 disabled:opacity-60 text-white dark:text-[#111317] text-[11.5px] font-medium px-3.5 py-1.5 transition-all cursor-pointer"
                   >
                     {connecting ? <Loader2 size={11} className="animate-spin" /> : null}
                     {connecting ? t("requiredApps.connecting") : t("requiredApps.connect")}

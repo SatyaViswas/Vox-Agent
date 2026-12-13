@@ -69,9 +69,9 @@ export default function BottomNav({ onVoiceClick, onMoreClick }) {
             type="button"
             onClick={handleVoice}
             aria-label="Activate Voice Assistant"
-            className="flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-brand-600 via-brand-500 to-fuchsia-500 text-white shadow-[0_6px_20px_rgba(109,84,255,0.45)] ring-4 ring-white dark:ring-[#0e0e18] transition-transform active:scale-90 animate-voice-glow"
+            className="flex items-center justify-center w-14 h-14 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] shadow-[0_6px_20px_rgba(26,23,24,0.22)] ring-4 ring-[#fafafa] dark:ring-[#111317] transition-transform active:scale-90 animate-voice-glow"
           >
-            <Mic size={24} className="animate-pulse" />
+            <Mic size={22} strokeWidth={1.6} />
           </button>
           <span className="text-[9px] font-semibold tracking-wider text-brand-600 dark:text-brand-400 uppercase mt-0.5">
             Voice

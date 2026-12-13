@@ -16,26 +16,26 @@ export default function AppVault() {
   const [activeTab, setActiveTab] = useState("apps");
 
   return (
-    <div className="flex flex-col gap-3.5 sm:gap-5 max-w-6xl mx-auto pb-16 sm:pb-6 animate-fade-in">
-      {/* 1. App Bar Header */}
+    <div className="flex flex-col gap-4 max-w-[1360px] mx-auto w-full pb-16 sm:pb-6 animate-fade-in">
+      {/* Header */}
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h2 className="text-[20px] font-normal tracking-[-0.02em] text-[#1a1718] dark:text-slate-100">
               {t("vault.title")}
-            </h1>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20">
+            </h2>
+            <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#dceefb]/80 dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5] border border-[#b9cef8] dark:border-[#46a5d8]/25">
               500+ Integrations
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-[13px] text-[#686d76] dark:text-slate-400 mt-0.5">
             Connect your SaaS APIs, browser cookies, and webhooks for autonomous AI execution.
           </p>
         </div>
       </div>
 
-      {/* 2. Horizontally Swipeable Native Segmented Pill Tabs */}
-      <div className="flex w-full sm:w-fit glass-panel p-1 gap-1 overflow-x-auto scrollbar-none rounded-2xl shrink-0">
+      {/* Segmented Pill Tabs */}
+      <div className="flex w-full sm:w-fit glass-pill-rail p-1 gap-1 overflow-x-auto scrollbar-none rounded-full shrink-0">
         {TABS.map(({ id, labelKey, icon: Icon, label }) => {
           const isSelected = activeTab === id;
           return (
@@ -43,21 +43,20 @@ export default function AppVault() {
               key={id}
               type="button"
               onClick={() => setActiveTab(id)}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold whitespace-nowrap transition-all touch-manipulation min-h-[42px] active:scale-95 ${
-                isSelected
-                  ? "bg-brand-500 text-white shadow-sm shadow-brand-500/25"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5"
-              }`}
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-[12.5px] font-medium whitespace-nowrap transition-all touch-manipulation min-h-[34px] active:scale-95 cursor-pointer ${isSelected
+                  ? "bg-[#dceefb]/90 dark:bg-[#46a5d8]/20 text-[#1e5587] dark:text-[#8fd0f5] shadow-[inset_0_0_0_1px_rgba(70,165,216,0.22)]"
+                  : "text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.05]"
+                }`}
             >
-              <Icon size={15} className={`shrink-0 ${isSelected ? "text-white" : "text-brand-500"}`} />
+              <Icon size={14} strokeWidth={1.6} className="shrink-0" />
               <span>{t(labelKey) || label}</span>
             </button>
           );
         })}
       </div>
 
-      {/* 3. Tab Contents */}
-      <div className="pt-1">
+      {/* Tab Contents */}
+      <div className="pt-0.5">
         {activeTab === "apps" && <ApiAppsTab />}
         {activeTab === "sessions" && <WebSessionsTab />}
         {activeTab === "webhooks" && <WebhooksTab />}

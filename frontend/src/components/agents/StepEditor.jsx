@@ -22,7 +22,7 @@ export default function StepEditor({ step, onFieldChange, onParamChange, onParam
     <div className="rounded-xl border border-slate-200/70 dark:border-white/10 overflow-hidden bg-white/40 dark:bg-black/10">
       <button
         onClick={() => setExpanded((e) => !e)}
-        className="w-full flex items-center justify-between gap-2 px-3.5 py-3 text-left hover:bg-slate-900/5 dark:hover:bg-white/5 active:bg-slate-900/10 transition-colors touch-manipulation"
+        className="w-full flex items-center justify-between gap-2 px-3.5 py-3 text-left hover:bg-black/[0.03] dark:hover:bg-white/[0.04] active:bg-black/[0.05] transition-colors touch-manipulation cursor-pointer"
       >
         <div className="flex items-center gap-2 min-w-0">
           <span

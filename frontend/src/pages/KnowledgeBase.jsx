@@ -8,14 +8,12 @@ import {
   AlertCircle,
   Brain,
   CheckCircle2,
-  ChevronRight,
   FileSpreadsheet,
   FileText,
   Globe,
   Loader2,
   Mic,
   Plus,
-  Sparkles,
   Trash2,
   UploadCloud,
   X,
@@ -40,6 +38,7 @@ import { useVoiceLanguage } from "../hooks/useVoiceLanguage";
 import { translateText } from "../api/translate";
 import { needsTranslation } from "../lib/textLanguage";
 import VoiceLanguagePicker from "../components/shared/VoiceLanguagePicker";
+import VoxLogo from "../components/shared/VoxLogo";
 import MobileKnowledgeHeader from "../components/knowledge/MobileKnowledgeHeader";
 import MobileSourceCard from "../components/knowledge/MobileSourceCard";
 import MobileIngestSheet from "../components/knowledge/MobileIngestSheet";
@@ -91,15 +90,17 @@ function formatDate(iso) {
 
 function StatCard({ icon: Icon, label, value, accent }) {
   return (
-    <div className="glass-panel p-3 sm:p-4 rounded-2xl flex items-center gap-3 sm:gap-4 min-w-0 border border-slate-200/70 dark:border-white/10 shadow-xs">
+    <div className="glass-panel p-3.5 sm:p-4 flex items-center gap-3.5 min-w-0">
       <div
-        className={`flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl shrink-0 ${accent}`}
+        className={`flex items-center justify-center w-9 h-9 rounded-xl border shrink-0 ${accent}`}
       >
-        <Icon size={16} className="text-white sm:w-5 sm:h-5" />
+        <Icon size={16} strokeWidth={1.6} />
       </div>
       <div className="min-w-0">
-        <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">{label}</p>
-        <p className="text-base sm:text-xl font-bold tracking-tight truncate">{value}</p>
+        <p className="text-[11.5px] text-[#686d76] dark:text-slate-400 truncate">{label}</p>
+        <p className="text-[18px] sm:text-[20px] font-light tracking-[-0.02em] tabular-nums text-[#1a1718] dark:text-slate-100 truncate">
+          {value}
+        </p>
       </div>
     </div>
   );
@@ -142,39 +143,47 @@ function ViewSourceModal({ sourceName, onClose }) {
     navigator.clipboard?.writeText(content).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    }).catch(() => {});
+    }).catch(() => { });
   };
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
 
   const lineCount = content ? content.split("\n").length : 0;
   const wordCount = content ? content.trim().split(/\s+/).filter(Boolean).length : 0;
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end sm:justify-center sm:items-center p-0 sm:p-4">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity" onClick={onClose} />
-      
-      <div className="relative glass-panel w-full sm:max-w-4xl h-[92dvh] sm:h-[88vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl border-t border-slate-200/80 dark:border-white/15 sm:border bg-white dark:bg-slate-900 animate-in fade-in zoom-in-95 duration-200">
+      <div className="absolute inset-0 bg-black/45 backdrop-blur-sm transition-opacity" onClick={onClose} />
+
+      <div className="relative glass-panel w-full sm:max-w-4xl h-[92dvh] sm:h-[88vh] rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl border-t border-black/[0.08] dark:border-white/[0.1] sm:border animate-in fade-in zoom-in-95 duration-200">
         {/* Mobile drag handle */}
         <div className="sm:hidden pt-3 pb-1 flex justify-center cursor-pointer shrink-0" onClick={onClose}>
-          <div className="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-white/20" />
+          <div className="w-12 h-1.5 rounded-full bg-black/20 dark:bg-white/20" />
         </div>
 
         {/* Modal Top Bar */}
-        <div className="flex items-center justify-between px-4 sm:px-6 h-16 border-b border-slate-200/80 dark:border-white/10 shrink-0 bg-slate-50/60 dark:bg-black/20">
+        <div className="flex items-center justify-between px-4 sm:px-6 h-16 border-b border-black/[0.07] dark:border-white/[0.08] shrink-0 bg-white/50 dark:bg-white/[0.02]">
           <div className="min-w-0 pr-3">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center shrink-0">
-                <FileText size={16} />
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-[#dceefb] dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5] flex items-center justify-center shrink-0">
+                <FileText size={15} strokeWidth={1.6} />
               </div>
-              <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+              <h2 className="text-[15px] font-medium text-[#1a1718] dark:text-white truncate">
                 {sourceName}
               </h2>
             </div>
-            <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 pl-10">
+            <div className="flex items-center gap-2 mt-0.5 text-[11px] text-[#686d76] dark:text-slate-400 pl-10">
               <span>{wordCount} words</span>
               <span>•</span>
               <span>{lineCount} lines</span>
               <span>•</span>
-              <span className="font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="font-medium text-emerald-700 dark:text-emerald-400">
                 {isEditing ? "Editing mode" : "Full Document View"}
               </span>
             </div>
@@ -186,9 +195,9 @@ function ViewSourceModal({ sourceName, onClose }) {
                 onClick={handleCopy}
                 disabled={!content || loading}
                 title="Copy all text"
-                className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all min-h-[36px]"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-full text-[12px] font-medium text-[#5c616b] dark:text-slate-300 hover:bg-black/[0.05] dark:hover:bg-white/[0.06] active:scale-95 transition-all min-h-[34px] cursor-pointer"
               >
-                {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                {copied ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} strokeWidth={1.6} />}
                 <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
               </button>
             )}
@@ -197,66 +206,66 @@ function ViewSourceModal({ sourceName, onClose }) {
               <button
                 onClick={() => setIsEditing(true)}
                 disabled={loading}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-brand-500 hover:text-white active:scale-95 transition-all touch-manipulation min-h-[36px]"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium glass text-[#1a1718] dark:text-slate-200 hover:border-[#9abce8] active:scale-95 transition-all touch-manipulation min-h-[34px] cursor-pointer"
               >
-                <Pencil size={14} /> <span>{t("common.edit")}</span>
+                <Pencil size={13} strokeWidth={1.6} /> <span>{t("common.edit")}</span>
               </button>
             ) : (
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={() => setIsEditing(false)}
                   disabled={saving}
-                  className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-all min-h-[36px]"
+                  className="px-3 py-1.5 rounded-full text-[12px] font-medium text-[#5c616b] dark:text-slate-300 hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition-all min-h-[34px] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-500 text-white hover:bg-brand-600 active:scale-95 transition-all disabled:opacity-50 touch-manipulation min-h-[36px] shadow-sm shadow-brand-500/25"
+                  className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[12px] font-medium bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] hover:opacity-90 active:scale-95 transition-all disabled:opacity-50 touch-manipulation min-h-[34px] cursor-pointer"
                 >
-                  {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+                  {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} strokeWidth={1.6} />}
                   <span>{t("common.save")}</span>
                 </button>
               </div>
             )}
             <button
               onClick={onClose}
-              className="flex items-center justify-center w-9 h-9 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all touch-manipulation ml-1"
+              className="flex items-center justify-center w-8 h-8 rounded-full text-[#686d76] hover:text-[#1a1718] dark:hover:text-slate-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.06] active:scale-95 transition-all touch-manipulation ml-1 cursor-pointer"
               aria-label="Close"
             >
-              <X size={18} />
+              <X size={16} strokeWidth={1.6} />
             </button>
           </div>
         </div>
 
         {error && (
-          <div className="p-3 bg-red-500/10 border-b border-red-500/20 text-red-500 text-xs sm:text-sm flex items-center gap-2 shrink-0">
+          <div className="p-3 bg-red-500/10 border-b border-red-500/20 text-red-600 dark:text-red-400 text-[12.5px] flex items-center gap-2 shrink-0">
             <AlertCircle size={15} /> <span>{error}</span>
           </div>
         )}
 
         {/* Modal Scrollable Body */}
-        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-7 bg-slate-50/40 dark:bg-black/30 pb-[calc(env(safe-area-inset-bottom,0px)+2rem)] flex flex-col">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 bg-black/[0.02] dark:bg-black/25 pb-[calc(env(safe-area-inset-bottom,0px)+2rem)] flex flex-col">
           {loading ? (
-            <div className="flex-1 flex flex-col items-center justify-center min-h-[300px] text-slate-400 gap-3">
-              <Loader2 size={28} className="animate-spin text-brand-500" />
-              <span className="text-xs">Loading complete document content...</span>
+            <div className="flex-1 flex flex-col items-center justify-center min-h-[300px] text-[#686d76] gap-3">
+              <Loader2 size={24} className="animate-spin text-[#2b6aa3]" />
+              <span className="text-[12.5px]">Loading complete document content...</span>
             </div>
           ) : isEditing ? (
             <div className="flex-1 flex flex-col h-full min-h-[380px]">
               <textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                className="w-full flex-1 min-h-[380px] p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-slate-100 font-mono text-xs sm:text-sm leading-relaxed outline-none focus:ring-2 focus:ring-brand-500/40 shadow-inner resize-none"
+                className="w-full flex-1 min-h-[380px] p-4 sm:p-5 rounded-2xl bg-white/90 dark:bg-[#11141a] border border-black/[0.08] dark:border-white/[0.1] text-[#1a1718] dark:text-slate-100 font-mono text-[13px] leading-relaxed outline-none focus:border-[#46a5d8] shadow-inner resize-none"
                 placeholder={t("knowledge.sourceContentPlaceholder")}
               />
             </div>
           ) : (
-            <div className="w-full min-h-full p-4 sm:p-6 rounded-2xl bg-white/80 dark:bg-slate-950/50 border border-slate-200/80 dark:border-white/10 shadow-xs">
-              <pre className="font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-200 whitespace-pre-wrap break-words leading-relaxed select-text font-normal">
+            <div className="w-full min-h-full p-4 sm:p-6 rounded-2xl bg-white/85 dark:bg-[#11141a]/80 border border-black/[0.07] dark:border-white/[0.08]">
+              <pre className="font-mono text-[13px] text-[#1a1718] dark:text-slate-200 whitespace-pre-wrap break-words leading-relaxed select-text font-normal">
                 {content || (
-                  <span className="text-slate-400 italic">This document is empty. Tap "Edit" to add content.</span>
+                  <span className="text-[#7a7f88] italic">This document is empty. Tap "Edit" to add content.</span>
                 )}
               </pre>
             </div>
@@ -280,12 +289,12 @@ function SourceRow({ source, onDelete, deleting, onRename, onView }) {
   const typeLabel = isAudioSource(source)
     ? "Voice Audio"
     : isPillar || source.source_type?.startsWith("pillar_")
-    ? "Business Pillar"
-    : source.source_type === "url"
-    ? t("knowledge.typeWebsite")
-    : source.source_type === "file"
-    ? t("knowledge.typeFile")
-    : t("knowledge.typeText");
+      ? "Business Pillar"
+      : source.source_type === "url"
+        ? t("knowledge.typeWebsite")
+        : source.source_type === "file"
+          ? t("knowledge.typeFile")
+          : t("knowledge.typeText");
 
   const [isRenaming, setIsRenaming] = useState(false);
   const [editName, setEditName] = useState(source.source_name);
@@ -298,9 +307,9 @@ function SourceRow({ source, onDelete, deleting, onRename, onView }) {
   };
 
   return (
-    <div className="glass-panel px-3.5 sm:px-4 py-3 rounded-2xl flex items-center gap-3 group hover:border-brand-400/30 transition-all duration-200 border border-slate-200/70 dark:border-white/10 shadow-xs">
-      <div className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 shrink-0">
-        <Icon size={18} />
+    <div className="glass-panel glass-card-hover px-4 py-3 flex items-center gap-3 group">
+      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#e7f2fb] dark:bg-[#46a5d8]/15 text-[#2b6aa3] dark:text-[#7cc2ec] border border-[#c5d7f2]/70 dark:border-[#46a5d8]/25 shrink-0">
+        <Icon size={16} strokeWidth={1.6} />
       </div>
 
       <div
@@ -481,13 +490,12 @@ function OmniBox({ onSuccess }) {
         key={id}
         type="button"
         onClick={() => setMode(id)}
-        className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-150 touch-manipulation min-h-[36px] ${
-          isSelected
-            ? "bg-brand-500 text-white shadow-sm shadow-brand-500/25"
-            : "text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/10"
-        }`}
+        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap transition-all duration-150 touch-manipulation min-h-[32px] cursor-pointer ${isSelected
+          ? "bg-[#dceefb]/90 dark:bg-[#46a5d8]/20 text-[#1e5587] dark:text-[#8fd0f5]"
+          : "text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.06]"
+          }`}
       >
-        <Icon size={14} />
+        <Icon size={13} strokeWidth={1.6} />
         <span>{label}</span>
       </button>
     );
@@ -499,21 +507,22 @@ function OmniBox({ onSuccess }) {
       onDragOver={(e) => e.preventDefault()}
       onDragLeave={onDragLeave}
       onDrop={onDrop}
-      className={`glass-panel p-4 sm:p-5 rounded-3xl flex flex-col gap-4 border border-slate-200/70 dark:border-white/10 shadow-sm transition-all duration-200 ${
-        dragging ? "border-brand-400 ring-2 ring-brand-400/30 scale-[1.01]" : ""
-      }`}
+      className={`glass-panel p-4 sm:p-5 flex flex-col gap-4 transition-all duration-200 ${dragging ? "border-[#46a5d8] ring-2 ring-[#46a5d8]/25 scale-[1.005]" : ""
+        }`}
     >
       {/* Header and Mode Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2">
-          <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 shadow-xs">
-            <Plus size={16} className="text-white" />
+        <div className="flex items-center gap-2.5">
+          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317]">
+            <Plus size={15} strokeWidth={1.6} />
           </div>
-          <span className="font-semibold text-sm sm:text-base tracking-tight">{t("knowledge.addKnowledge")}</span>
+          <span className="font-medium text-[14.5px] tracking-[-0.015em] text-[#1a1718] dark:text-slate-100">
+            {t("knowledge.addKnowledge")}
+          </span>
         </div>
 
-        {/* Scrollable mode tabs on mobile */}
-        <div className="flex items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-white/5 overflow-x-auto no-scrollbar">
+        {/* Mode tabs */}
+        <div className="flex items-center gap-1 p-1 rounded-full glass-pill-rail overflow-x-auto no-scrollbar">
           {tabBtn("text", t("knowledge.modeText"), FileText)}
           {tabBtn("url", t("knowledge.modeUrl"), Globe)}
           {tabBtn("file", t("knowledge.modeFile"), UploadCloud)}
@@ -546,13 +555,12 @@ function OmniBox({ onSuccess }) {
               aria-pressed={isRecording}
               aria-label={t("voice.toggleRecording")}
               title={speechSupported ? "Speak text with Gnani Prisma v3.0" : t("voice.notSupported")}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all shrink-0 touch-manipulation min-h-[38px] disabled:opacity-30 disabled:cursor-not-allowed ${
-                isRecording
-                  ? "bg-red-500 text-white animate-pulse shadow-md shadow-red-500/30"
-                  : speechProcessing
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all shrink-0 touch-manipulation min-h-[38px] disabled:opacity-30 disabled:cursor-not-allowed ${isRecording
+                ? "bg-red-500 text-white animate-pulse shadow-md shadow-red-500/30"
+                : speechProcessing
                   ? "bg-amber-500 text-white"
-                  : "bg-slate-900/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-brand-500"
-              }`}
+                  : "bg-black/[0.04] dark:bg-white/[0.06] text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718]"
+                }`}
             >
               {speechProcessing ? (
                 <Loader2 size={16} className="animate-spin" />
@@ -592,11 +600,10 @@ function OmniBox({ onSuccess }) {
       {mode === "file" && (
         <div
           onClick={() => fileRef.current?.click()}
-          className={`relative flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-4 py-8 sm:py-10 cursor-pointer transition-all duration-150 touch-manipulation ${
-            file
-              ? "border-brand-400 bg-brand-500/5"
-              : "border-slate-200 dark:border-white/10 hover:border-brand-400/60 hover:bg-brand-500/5"
-          }`}
+          className={`relative flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-4 py-8 sm:py-10 cursor-pointer transition-all duration-150 touch-manipulation ${file
+            ? "border-brand-400 bg-brand-500/5"
+            : "border-slate-200 dark:border-white/10 hover:border-brand-400/60 hover:bg-brand-500/5"
+            }`}
         >
           <input
             ref={fileRef}
@@ -646,11 +653,10 @@ function OmniBox({ onSuccess }) {
       {mode === "audio" && (
         <div
           onClick={() => fileRef.current?.click()}
-          className={`relative flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-4 py-8 sm:py-10 cursor-pointer transition-all duration-150 touch-manipulation ${
-            file
-              ? "border-brand-400 bg-brand-500/5"
-              : "border-slate-200 dark:border-white/10 hover:border-brand-400/60 hover:bg-brand-500/5"
-          }`}
+          className={`relative flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-4 py-8 sm:py-10 cursor-pointer transition-all duration-150 touch-manipulation ${file
+            ? "border-brand-400 bg-brand-500/5"
+            : "border-slate-200 dark:border-white/10 hover:border-brand-400/60 hover:bg-brand-500/5"
+            }`}
         >
           <input
             ref={fileRef}
@@ -672,8 +678,8 @@ function OmniBox({ onSuccess }) {
                 <p className="text-xs text-slate-400 mt-0.5">
                   {(file.size / 1024).toFixed(0)} KB • Audio Recording
                 </p>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-[11px] font-medium mt-2">
-                  <Sparkles size={12} className="text-brand-500" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#dceefb]/80 dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5] text-[11px] font-medium mt-2">
+                  <VoxLogo size={12} />
                   <span>Gnani Prisma v3.0 Auto-LID & Code-Mix</span>
                 </div>
               </div>
@@ -695,8 +701,8 @@ function OmniBox({ onSuccess }) {
               <div className="text-center">
                 <p className="font-semibold text-xs sm:text-sm">Upload Voice Notes or Audio</p>
                 <p className="text-xs text-slate-400 mt-1">WAV, MP3, M4A, OGG up to 10 MB</p>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 text-[11px] font-medium mt-2">
-                  <Sparkles size={12} className="text-brand-500" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-[#5c616b] dark:text-slate-300 text-[11px] font-medium mt-2">
+                  <VoxLogo size={12} className="text-[#2b6aa3] dark:text-[#7cc2ec]" />
                   <span>Auto-transcribed with Gnani Prisma into RAG vectors</span>
                 </div>
               </div>
@@ -728,12 +734,12 @@ function OmniBox({ onSuccess }) {
         id="kb-submit-btn"
         onClick={handleSubmit}
         disabled={loading}
-        className="flex items-center justify-center gap-2 w-full rounded-2xl py-3 text-xs sm:text-sm font-semibold bg-gradient-to-r from-brand-500 to-indigo-600 text-white shadow-sm shadow-brand-500/25 hover:opacity-95 active:scale-[0.98] transition-all disabled:opacity-60 disabled:cursor-not-allowed touch-manipulation min-h-[44px]"
+        className="flex items-center justify-center gap-2 w-full rounded-full py-2.5 text-[13px] font-medium bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed touch-manipulation min-h-[40px] cursor-pointer"
       >
         {loading ? (
-          <Loader2 size={16} className="animate-spin" />
+          <Loader2 size={15} className="animate-spin" />
         ) : (
-          <Sparkles size={16} />
+          <VoxLogo size={15} />
         )}
         <span>{loading ? t("knowledge.processing") : t("knowledge.submit")}</span>
       </button>
@@ -741,11 +747,10 @@ function OmniBox({ onSuccess }) {
       {/* Toast */}
       {toast && (
         <div
-          className={`flex items-start gap-2.5 rounded-2xl px-4 py-3 text-xs sm:text-sm border animate-fadeIn ${
-            toast.type === "success"
-              ? "bg-emerald-500/10 border-emerald-400/30 text-emerald-600 dark:text-emerald-400"
-              : "bg-red-500/10 border-red-400/30 text-red-600 dark:text-red-400"
-          }`}
+          className={`flex items-start gap-2.5 rounded-2xl px-4 py-3 text-xs sm:text-sm border animate-fadeIn ${toast.type === "success"
+            ? "bg-emerald-500/10 border-emerald-400/30 text-emerald-600 dark:text-emerald-400"
+            : "bg-red-500/10 border-red-400/30 text-red-600 dark:text-red-400"
+            }`}
         >
           {toast.type === "success" ? (
             <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
@@ -837,7 +842,7 @@ export default function KnowledgeBase() {
   });
 
   return (
-    <div className="flex flex-col gap-5 max-w-4xl mx-auto pb-12 sm:pb-6">
+    <div className="flex flex-col gap-5 max-w-[1360px] mx-auto w-full pb-12 sm:pb-6">
       {/* ── Mobile-Native View (< sm) ── */}
       <div className="sm:hidden flex flex-col gap-4 pb-20">
         <MobileKnowledgeHeader
@@ -894,8 +899,8 @@ export default function KnowledgeBase() {
           </div>
         ) : totalSources === 0 ? (
           <div className="glass-panel rounded-3xl p-6 text-center border border-dashed border-slate-300 dark:border-white/10 flex flex-col items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
-              <Sparkles size={24} />
+            <div className="w-12 h-12 rounded-2xl bg-[#dceefb]/80 dark:bg-[#46a5d8]/15 text-[#2b6aa3] dark:text-[#7cc2ec] flex items-center justify-center">
+              <VoxLogo size={22} />
             </div>
             <div>
               <p className="font-bold text-sm text-slate-900 dark:text-white">No knowledge sources yet</p>
@@ -943,12 +948,14 @@ export default function KnowledgeBase() {
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight">{t("knowledge.title")}</h1>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400">
+              <h2 className="text-[20px] font-normal tracking-[-0.02em] text-[#1a1718] dark:text-slate-100">
+                {t("knowledge.title")}
+              </h2>
+              <span className="text-[11.5px] font-medium font-mono px-2.5 py-0.5 rounded-full bg-[#dceefb]/80 dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5]">
                 {totalSources}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed max-w-lg">
+            <p className="text-[13px] text-[#686d76] dark:text-slate-400 mt-0.5 leading-relaxed max-w-xl">
               {t("knowledge.subtitle")}
             </p>
           </div>
@@ -956,57 +963,73 @@ export default function KnowledgeBase() {
           <button
             id="launch-stress-test-btn"
             onClick={() => setStressTestModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-brand-500 via-indigo-600 to-purple-600 text-white font-semibold text-xs sm:text-sm shadow-md shadow-brand-500/25 hover:shadow-lg hover:shadow-brand-500/35 active:scale-95 transition-all touch-manipulation group"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] font-medium text-[12.5px] hover:opacity-90 active:scale-95 transition-all touch-manipulation min-h-[38px] cursor-pointer"
           >
-            <ShieldCheck size={17} className="text-white group-hover:scale-110 transition-transform" />
+            <ShieldCheck size={15} strokeWidth={1.6} className="text-[#8ec8ea] dark:text-[#2b6aa3]" />
             <span>Simulate & Stress-Test</span>
-            <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-white/20 text-white backdrop-blur-xs">
+            <span className="text-[10px] uppercase font-medium tracking-[0.04em] px-2 py-0.5 rounded-full bg-white/15 dark:bg-black/10">
               Adaption AI
             </span>
           </button>
         </div>
 
-        {/* Stats Strip */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          <StatCard
-            icon={Brain}
-            label={t("knowledge.activeSources")}
-            value={loading ? "—" : totalSources}
-            accent="bg-gradient-to-br from-brand-500 to-indigo-600"
-          />
-          <StatCard
-            icon={Zap}
-            label={t("knowledge.cacheStatus")}
-            value={totalSources > 0 ? t("knowledge.live") : t("knowledge.empty")}
-            accent="bg-gradient-to-br from-indigo-500 to-purple-600"
-          />
-          <StatCard
-            icon={Sparkles}
-            label={t("knowledge.aiMode")}
-            value={totalSources > 0 ? t("knowledge.contextAware") : t("knowledge.generic")}
-            accent="bg-gradient-to-br from-amber-500 to-orange-500"
-          />
-        </div>
+        {/* Overview Metrics Well */}
+        <section className="surface-well p-4 flex flex-col gap-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="section-eyebrow">System Overview</span>
+            <span className="text-[11px] font-mono text-[#7a7f88] dark:text-slate-400">
+              {totalSources > 0 ? "context active" : "awaiting sources"}
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <StatCard
+              icon={Brain}
+              label={t("knowledge.activeSources")}
+              value={loading ? "—" : totalSources}
+              accent="bg-[#dceefb]/80 dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5] border-[#b9cef8] dark:border-[#46a5d8]/25"
+            />
+            <StatCard
+              icon={Zap}
+              label={t("knowledge.cacheStatus")}
+              value={totalSources > 0 ? t("knowledge.live") : t("knowledge.empty")}
+              accent="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
+            />
+            <StatCard
+              icon={VoxLogo}
+              label={t("knowledge.aiMode")}
+              value={totalSources > 0 ? t("knowledge.contextAware") : t("knowledge.generic")}
+              accent="bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20"
+            />
+          </div>
+        </section>
 
         {/* Feature 1: Structured Business Knowledge Pillars */}
-        <section className="relative">
+        <section className="surface-well p-4 flex flex-col gap-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="section-eyebrow">Business Knowledge Pillars</span>
+            <span className="text-[11px] font-mono text-[#7a7f88] dark:text-slate-400">4 Core Categories</span>
+          </div>
           <BusinessPillarsGrid sources={sources} onPillarUpdated={fetchSources} />
         </section>
 
         {/* Feature 3: Live "Test Your Business" Knowledge Playground */}
-        <section className="relative">
+        <section className="surface-well p-4 flex flex-col gap-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="section-eyebrow">Live Grounding Verification</span>
+            <span className="text-[11px] font-mono text-[#7a7f88] dark:text-slate-400">RAG Playground</span>
+          </div>
           <KnowledgeTestPlayground />
         </section>
 
         {/* Explainer banner when empty */}
         {!loading && totalSources === 0 && (
-          <div className="glass-panel p-4 sm:p-5 rounded-2xl flex items-start gap-3.5 border border-brand-400/20 shadow-xs">
-            <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white shrink-0 mt-0.5">
-              <Sparkles size={18} />
+          <div className="glass-panel p-5 flex items-start gap-3.5">
+            <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#dceefb] dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5] border border-[#b9cef8] dark:border-[#46a5d8]/25 shrink-0 mt-0.5">
+              <VoxLogo size={17} />
             </div>
             <div className="min-w-0">
-              <p className="font-semibold text-xs sm:text-sm">{t("knowledge.flyingBlindTitle")}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+              <p className="font-medium text-[14px] text-[#1a1718] dark:text-slate-100">{t("knowledge.flyingBlindTitle")}</p>
+              <p className="text-[12.5px] text-[#686d76] dark:text-slate-400 mt-1 leading-relaxed">
                 {t("knowledge.flyingBlindDesc")}
               </p>
             </div>
@@ -1014,22 +1037,25 @@ export default function KnowledgeBase() {
         )}
 
         {/* Omni-box (Add Custom Files, URLs or Text) */}
-        <section className="relative">
+        <section className="surface-well p-4 flex flex-col gap-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="section-eyebrow">Ingest New Knowledge</span>
+            <span className="text-[11px] font-mono text-[#7a7f88] dark:text-slate-400">Text · URL · File · Audio</span>
+          </div>
           <OmniBox onSuccess={fetchSources} />
         </section>
 
         {/* Source List */}
         <section className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-              <ChevronRight size={15} className="text-brand-500" />
-              <span>{t("knowledge.activeSources")}</span>
+          <div className="flex items-center justify-between px-1">
+            <div className="flex items-center gap-2">
+              <span className="section-eyebrow">{t("knowledge.activeSources")}</span>
               {!loading && totalSources > 0 && (
-                <span className="text-[11px] font-normal bg-brand-500/10 text-brand-500 px-2 py-0.2 rounded-full">
+                <span className="text-[11px] font-mono bg-[#dceefb]/80 dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5] px-2 py-0.2 rounded-full">
                   {totalSources}
                 </span>
               )}
-            </h2>
+            </div>
           </div>
 
           {error && (

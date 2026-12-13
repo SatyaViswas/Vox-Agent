@@ -31,17 +31,17 @@ export default function CredentialConnectModal({ app, fields, authScheme, onClos
 
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <form onSubmit={handleSubmit} className="relative bg-white dark:bg-[#13131a] border border-slate-200 dark:border-white/10 rounded-2xl shadow-xl w-full max-w-md p-6 flex flex-col gap-4 text-slate-900 dark:text-slate-100">
+      <div className="absolute inset-0 bg-black/35 dark:bg-black/60 backdrop-blur-[5px]" onClick={onClose} />
+      <form onSubmit={handleSubmit} className="relative glass-panel shadow-2xl w-full max-w-md p-6 flex flex-col gap-4 text-[#1a1718] dark:text-slate-100">
         <div className="flex items-center justify-between">
-          <h2 className="font-semibold">{t("vault.credentialModal.connectTitle", { name: app.name })}</h2>
+          <h2 className="font-medium text-[15px] tracking-[-0.015em]">{t("vault.credentialModal.connectTitle", { name: app.name })}</h2>
           <button
             type="button"
             onClick={onClose}
-            className="flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:bg-slate-900/5 dark:hover:bg-white/5"
+            className="flex items-center justify-center w-8 h-8 rounded-full border border-black/[0.08] dark:border-white/[0.1] text-[#686d76] hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] cursor-pointer"
             aria-label={t("common.close")}
           >
-            <X size={18} />
+            <X size={15} strokeWidth={1.6} />
           </button>
         </div>
 
@@ -85,9 +85,9 @@ export default function CredentialConnectModal({ app, fields, authScheme, onClos
         <button
           type="submit"
           disabled={saving}
-          className="flex items-center justify-center gap-2 rounded-lg bg-brand-500 hover:bg-brand-600 disabled:opacity-60 text-white text-sm font-medium py-2.5 transition-colors"
+          className="flex items-center justify-center gap-2 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 disabled:opacity-60 text-white dark:text-[#111317] text-[13px] font-medium py-2.5 transition-all cursor-pointer"
         >
-          {saving ? <Loader2 size={15} className="animate-spin" /> : <KeyRound size={15} />}
+          {saving ? <Loader2 size={14} className="animate-spin" /> : <KeyRound size={14} strokeWidth={1.6} />}
           {saving ? t("vault.credentialModal.connecting") : t("vault.credentialModal.connectTitle", { name: app.name })}
         </button>
       </form>

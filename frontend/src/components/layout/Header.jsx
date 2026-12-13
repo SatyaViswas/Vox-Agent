@@ -1,13 +1,16 @@
 import { useLocation } from "react-router-dom";
-import { Menu, Settings, Sparkles, User } from "lucide-react";
+import { Menu, Moon, Settings, Sun, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import { useSettings } from "../../context/SettingsContext";
+import { useTheme } from "../../context/ThemeContext";
 import NotificationsDropdown from "./NotificationsDropdown";
+import VoxLogo from "../shared/VoxLogo";
 
 export default function Header({ onMenuClick }) {
   const { isGuest, isAuthenticated } = useAuth();
   const { openSettings } = useSettings();
+  const { theme, toggleTheme } = useTheme();
   const { t } = useTranslation();
   const location = useLocation();
 
@@ -22,7 +25,7 @@ export default function Header({ onMenuClick }) {
   const pageTitle = getPageTitle(location.pathname);
 
   return (
-    <header className="sticky top-0 z-30 flex items-center px-4 md:px-6 glass border-b border-slate-200/70 dark:border-white/10 pt-[env(safe-area-inset-top,0px)] h-[calc(3.5rem+env(safe-area-inset-top,0px))] md:h-16 transition-all">
+    <header className="sticky top-0 z-30 flex items-center px-4 md:px-7 pt-[env(safe-area-inset-top,0px)] h-[calc(3.5rem+env(safe-area-inset-top,0px))] md:h-16 md:bg-transparent bg-[#fafafa]/85 dark:bg-[#111317]/85 md:backdrop-blur-none backdrop-blur-xl border-b md:border-b-0 border-black/[0.06] dark:border-white/[0.08] transition-all">
       {/* Mobile-Native App Bar (< md) */}
       <div className="md:hidden flex items-center justify-between w-full">
         <div className="flex items-center gap-2.5">
@@ -31,14 +34,14 @@ export default function Header({ onMenuClick }) {
             className="flex items-center justify-center w-9 h-9 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10 active:scale-90 transition-transform"
             aria-label="Open navigation menu"
           >
-            <Menu size={20} />
+            <Menu size={19} strokeWidth={1.6} />
           </button>
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-500 to-fuchsia-500 flex items-center justify-center text-white shadow-xs">
-              <Sparkles size={14} />
+            <div className="w-7 h-7 rounded-full bg-[#1a1718] dark:bg-white flex items-center justify-center text-white dark:text-[#111317] shadow-xs">
+              <VoxLogo size={14} />
             </div>
-            <span className="font-bold text-base tracking-tight text-slate-900 dark:text-white">
-              VoxAgent
+            <span className="font-semibold text-base tracking-tight text-[#1a1718] dark:text-white">
+              VoxAgent<span className="text-[#46a5d8]">.</span>
             </span>
           </div>
         </div>
@@ -54,11 +57,11 @@ export default function Header({ onMenuClick }) {
             title="Account & Settings"
           >
             {isGuest ? (
-              <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300 text-xs font-semibold hover:ring-2 hover:ring-brand-500/40">
-                <User size={15} />
+              <div className="w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300 text-xs font-semibold">
+                <User size={15} strokeWidth={1.6} />
               </div>
             ) : (
-              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white text-xs font-semibold shadow-sm hover:ring-2 hover:ring-brand-500/40">
+              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] text-xs font-semibold">
                 U
               </div>
             )}
@@ -66,58 +69,81 @@ export default function Header({ onMenuClick }) {
         </div>
       </div>
 
-      {/* Desktop App Bar (>= md) */}
-      <div className="hidden md:flex items-center gap-3 w-full">
-        <div className="flex items-center gap-2">
-          <h1 className="font-semibold text-lg tracking-tight text-slate-800 dark:text-slate-100">
+      {/* Desktop Floating Utility Header (>= md) */}
+      <div className="hidden md:flex items-center justify-between gap-4 w-full">
+        <div className="flex items-center gap-2.5">
+          <span className="text-[12px] font-medium tracking-[0.02em] text-[#686d76] dark:text-slate-400">
+            VoxAgent
+          </span>
+          <span className="text-[#b8bec8] dark:text-slate-600">/</span>
+          <h1 className="font-normal text-[17px] tracking-[-0.015em] text-[#1a1718] dark:text-slate-100">
             {pageTitle}
           </h1>
         </div>
 
-        <div className="flex-1" />
+        <div className="flex items-center gap-2">
+          {/* Status Capsule */}
+          <div className="flex items-center gap-2 rounded-full px-3 min-h-[34px] text-[12px] font-medium glass">
+            <span
+              className={`inline-block w-1.5 h-1.5 rounded-full ${
+                isAuthenticated ? "bg-emerald-500" : "bg-emerald-500/90"
+              }`}
+            />
+            <span className="text-[#4a4e57] dark:text-slate-300">
+              {isAuthenticated ? t("header.loggedIn") : t("header.guestSession")}
+            </span>
+          </div>
 
-        <div className="flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium glass">
-          <span
-            className={`inline-block w-2 h-2 rounded-full ${
-              isAuthenticated ? "bg-emerald-500" : "bg-emerald-500 animate-pulse"
-            }`}
-          />
-          <span className="text-slate-600 dark:text-slate-300">
-            {isAuthenticated ? t("header.loggedIn") : t("header.guestSession")}
-          </span>
+          {/* Quick Theme Toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={t("header.toggleTheme")}
+            title={theme === "dark" ? "Switch to Light Porcelain" : "Switch to Smoked Obsidian"}
+            className="flex items-center justify-center w-8.5 h-8.5 rounded-full glass text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white transition-colors cursor-pointer"
+          >
+            {theme === "dark" ? (
+              <Sun size={15} strokeWidth={1.6} />
+            ) : (
+              <Moon size={15} strokeWidth={1.6} />
+            )}
+          </button>
+
+          {/* Settings Shortcut Pill */}
+          <button
+            type="button"
+            onClick={() => openSettings("general")}
+            aria-label="Open settings"
+            title="App Settings (Theme, Language, Voice)"
+            className="flex items-center justify-center w-8.5 h-8.5 rounded-full glass text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white transition-colors cursor-pointer"
+          >
+            <Settings size={15} strokeWidth={1.6} />
+          </button>
+
+          <NotificationsDropdown />
+
+          {/* Account Pill */}
+          <button
+            type="button"
+            onClick={() => openSettings("account")}
+            className="flex items-center gap-1.5 rounded-full glass px-3 min-h-[34px] text-[12px] font-medium text-[#1a1718] dark:text-slate-100 hover:border-[#9abce8] dark:hover:border-white/20 transition-all cursor-pointer"
+            title="Account Profile & Settings"
+          >
+            {isGuest ? (
+              <>
+                <User size={13} strokeWidth={1.6} className="text-[#2b6aa3] dark:text-[#7cc2ec]" />
+                <span>Account</span>
+              </>
+            ) : (
+              <>
+                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] text-[10px] font-semibold">
+                  U
+                </span>
+                <span>Profile</span>
+              </>
+            )}
+          </button>
         </div>
-
-        {/* Settings Shortcut Button */}
-        <button
-          type="button"
-          onClick={() => openSettings("general")}
-          aria-label="Open settings"
-          title="App Settings (Theme, Language, Voice)"
-          className="flex items-center justify-center w-9 h-9 rounded-full text-slate-500 hover:text-brand-500 hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
-        >
-          <Settings size={18} />
-        </button>
-
-        <NotificationsDropdown />
-
-        {/* Clickable Account Profile */}
-        <button
-          type="button"
-          onClick={() => openSettings("account")}
-          className="flex items-center gap-2 rounded-full p-0.5 hover:ring-2 hover:ring-brand-500/40 transition-all cursor-pointer"
-          title="Account Profile & Settings"
-        >
-          {isGuest ? (
-            <div className="flex items-center gap-1.5 rounded-full bg-brand-500/10 hover:bg-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-medium px-3 py-1.5 transition-colors">
-              <User size={14} />
-              <span>{t("header.guestSession")}</span>
-            </div>
-          ) : (
-            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white text-sm font-semibold shadow-sm">
-              U
-            </div>
-          )}
-        </button>
       </div>
     </header>
   );

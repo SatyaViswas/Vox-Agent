@@ -5,19 +5,17 @@ import {
   AlertCircle,
   Check,
   CheckCircle2,
-  ChevronRight,
   Loader2,
   Mic,
   Play,
   RotateCcw,
-  Sparkles,
   Square,
   Volume2,
   X,
-  Zap,
 } from "lucide-react";
 import { useSettings } from "../../context/SettingsContext";
 import { extractVoiceEmbedding, synthesizeClonedVoice } from "../../api/voice";
+import VoxLogo from "../shared/VoxLogo";
 
 const CALIBRATION_SCRIPTS = [
   {
@@ -96,6 +94,16 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
     }
   }, [isOpen]);
 
+  // Close on Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
+
   const cleanupMedia = () => {
     if (timerIntervalRef.current) {
       clearInterval(timerIntervalRef.current);
@@ -110,7 +118,7 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
       streamRef.current = null;
     }
     if (audioContextRef.current && audioContextRef.current.state !== "closed") {
-      audioContextRef.current.close().catch(() => {});
+      audioContextRef.current.close().catch(() => { });
       audioContextRef.current = null;
     }
     if (testAudioRef.current) {
@@ -321,29 +329,29 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end sm:justify-center sm:items-center p-0 sm:p-4 animate-fade-in">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/45 backdrop-blur-sm transition-opacity" onClick={onClose} />
 
       {/* Modal / Sheet Container */}
-      <div className="relative w-full sm:max-w-xl rounded-t-[2rem] sm:rounded-3xl bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white shadow-2xl z-10 flex flex-col max-h-[92vh] overflow-hidden pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] sm:pb-0 animate-slide-up">
+      <div className="relative w-full sm:max-w-xl rounded-t-[2rem] sm:rounded-2xl glass-panel border-t sm:border border-black/[0.08] dark:border-white/[0.1] text-[#1a1718] dark:text-white shadow-2xl z-10 flex flex-col max-h-[92vh] overflow-hidden pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] sm:pb-0 animate-slide-up">
         {/* Mobile Pull Handle */}
         <div className="sm:hidden pt-3 pb-1 flex justify-center cursor-pointer" onClick={onClose}>
-          <div className="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-white/20" />
+          <div className="w-12 h-1.5 rounded-full bg-black/20 dark:bg-white/20" />
         </div>
 
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-white/10 shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-black/[0.07] dark:border-white/[0.08] shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white flex items-center justify-center shadow-md shadow-brand-500/20">
-              <Sparkles size={18} />
+            <div className="w-9 h-9 rounded-xl bg-[#dceefb] dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5] border border-[#b9cef8] dark:border-[#46a5d8]/25 flex items-center justify-center">
+              <VoxLogo size={17} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-bold text-base tracking-tight">{t("voiceClone.modalTitle")}</h2>
-                <span className="px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-[10px] font-bold">
+                <h2 className="font-medium text-[15px] tracking-tight text-[#1a1718] dark:text-white">{t("voiceClone.modalTitle")}</h2>
+                <span className="px-2 py-0.5 rounded-full bg-[#dceefb]/80 dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5] text-[10px] font-medium font-mono">
                   Gnani VC v1
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11.5px] text-[#686d76] dark:text-slate-400">
                 {t("settings.voiceCloneSubtitle")}
               </p>
             </div>
@@ -351,10 +359,10 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
 
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#686d76] hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition-all cursor-pointer"
             aria-label="Close"
           >
-            <X size={18} />
+            <X size={16} strokeWidth={1.6} />
           </button>
         </div>
 
@@ -362,8 +370,8 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {/* Error Banner if any */}
           {extractError && (
-            <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs flex items-start gap-2.5 animate-shake">
-              <AlertCircle size={16} className="shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-[12px] flex items-start gap-2.5 animate-shake">
+              <AlertCircle size={15} className="shrink-0 mt-0.5" />
               <span>{extractError}</span>
             </div>
           )}
@@ -373,7 +381,7 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
             <div className="space-y-4">
               {/* Script Language Tabs */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                <label className="block section-eyebrow mb-2">
                   {t("voiceClone.selectScript")}
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -382,11 +390,10 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
                       key={script.id}
                       type="button"
                       onClick={() => setSelectedScriptId(script.id)}
-                      className={`px-3 py-2 rounded-xl text-xs font-semibold text-center transition-all ${
-                        selectedScriptId === script.id
-                          ? "bg-brand-500 text-white shadow-sm shadow-brand-500/25"
-                          : "bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                      }`}
+                      className={`px-3 py-2 rounded-full text-[12px] font-medium text-center transition-all cursor-pointer ${selectedScriptId === script.id
+                          ? "bg-[#1a1718] dark:bg-white text-white dark:text-[#111317]"
+                          : "glass text-[#5c616b] dark:text-slate-400 hover:text-[#1a1718] dark:hover:text-white"
+                        }`}
                     >
                       {script.lang}
                     </button>
@@ -395,38 +402,36 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
               </div>
 
               {/* Teleprompter Box */}
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-brand-500/5 via-fuchsia-500/5 to-transparent border border-brand-500/20 text-center relative overflow-hidden">
-                <span className="text-[10px] uppercase font-bold text-brand-500 tracking-wider">
+              <div className="p-4 rounded-2xl bg-[#dceefb]/45 dark:bg-[#46a5d8]/10 border border-[#b9cef8] dark:border-[#46a5d8]/25 text-center relative overflow-hidden">
+                <span className="text-[10.5px] uppercase font-semibold text-[#1e5587] dark:text-[#8fd0f5] tracking-wider">
                   {t("voiceClone.readPrompt")}
                 </span>
-                <p className="mt-2 text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed italic">
+                <p className="mt-2 text-[14.5px] font-normal text-[#1a1718] dark:text-slate-100 leading-relaxed italic">
                   "{activeScript.text}"
                 </p>
               </div>
 
               {/* Duration Guidelines & Gauge */}
-              <div className="flex items-center justify-between text-xs px-1">
-                <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                  <Activity size={14} className={isRecording ? "text-emerald-500 animate-pulse" : "text-slate-400"} />
+              <div className="flex items-center justify-between text-[12px] px-1">
+                <span className="text-[#5c616b] dark:text-slate-400 flex items-center gap-1.5">
+                  <Activity size={14} className={isRecording ? "text-emerald-500 animate-pulse" : "text-[#7a7f88]"} />
                   {isRecording ? t("voiceClone.listeningState") : t("voiceClone.targetGauge")}
                 </span>
                 <span
-                  className={`font-mono font-bold ${
-                    recordingSeconds >= 6 ? "text-emerald-500" : isRecording ? "text-amber-500" : "text-slate-400"
-                  }`}
+                  className={`font-mono font-medium ${recordingSeconds >= 6 ? "text-emerald-600 dark:text-emerald-400" : isRecording ? "text-amber-500" : "text-[#7a7f88]"
+                    }`}
                 >
                   00:{recordingSeconds.toString().padStart(2, "0")} / 00:15
                 </span>
               </div>
 
               {/* Progress Bar */}
-              <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+              <div className="w-full h-1.5 rounded-full bg-black/[0.07] dark:bg-white/10 overflow-hidden">
                 <div
-                  className={`h-full transition-all duration-300 ${
-                    recordingSeconds >= 6
-                      ? "bg-gradient-to-r from-emerald-500 to-brand-500"
-                      : "bg-gradient-to-r from-amber-400 to-amber-500"
-                  }`}
+                  className={`h-full transition-all duration-300 ${recordingSeconds >= 6
+                      ? "bg-gradient-to-r from-emerald-500 to-[#2b6aa3]"
+                      : "bg-amber-500"
+                    }`}
                   style={{ width: `${Math.min(100, (recordingSeconds / 15) * 100)}%` }}
                 />
               </div>
@@ -439,7 +444,7 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
                     return (
                       <div
                         key={i}
-                        className="w-1.5 bg-gradient-to-t from-brand-500 to-fuchsia-400 rounded-full transition-all duration-75"
+                        className="w-1.5 bg-gradient-to-t from-[#2b6aa3] to-[#46a5d8] rounded-full transition-all duration-75"
                         style={{ height: `${heightPct}%` }}
                       />
                     );
@@ -453,25 +458,24 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
                   <button
                     type="button"
                     onClick={handleStartRecording}
-                    className="w-20 h-20 rounded-full bg-gradient-to-tr from-brand-500 to-fuchsia-500 text-white flex items-center justify-center shadow-lg shadow-brand-500/30 hover:scale-105 active:scale-95 transition-all cursor-pointer group"
+                    className="w-18 h-18 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer group"
                   >
-                    <Mic size={32} className="group-hover:scale-110 transition-transform" />
+                    <Mic size={26} strokeWidth={1.6} className="group-hover:scale-110 transition-transform" />
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={handleStopRecording}
                     disabled={recordingSeconds < 4}
-                    className={`w-20 h-20 rounded-full text-white flex items-center justify-center shadow-lg transition-all cursor-pointer ${
-                      recordingSeconds >= 4
-                        ? "bg-rose-500 hover:bg-rose-600 shadow-rose-500/30 animate-pulse active:scale-95"
+                    className={`w-18 h-18 rounded-full text-white flex items-center justify-center shadow-lg transition-all cursor-pointer ${recordingSeconds >= 4
+                        ? "bg-rose-500 hover:bg-rose-600 animate-pulse active:scale-95"
                         : "bg-slate-400 cursor-not-allowed opacity-80"
-                    }`}
+                      }`}
                   >
-                    <Square size={26} className="fill-current" />
+                    <Square size={22} className="fill-current" />
                   </button>
                 )}
-                <span className="text-xs font-semibold mt-3 text-slate-600 dark:text-slate-400">
+                <span className="text-[12px] font-medium mt-3 text-[#5c616b] dark:text-slate-400">
                   {isRecording
                     ? recordingSeconds < 4
                       ? t("voiceClone.keepSpeaking", { count: 4 - recordingSeconds })
@@ -485,22 +489,22 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
           {/* STEP 2: REVIEW RECORDED SAMPLE */}
           {step === "review" && (
             <div className="space-y-5 animate-fade-in text-center py-2">
-              <div className="w-16 h-16 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center mx-auto shadow-inner">
-                <Volume2 size={32} />
+              <div className="w-14 h-14 rounded-2xl bg-[#dceefb] dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5] flex items-center justify-center mx-auto">
+                <Volume2 size={26} strokeWidth={1.6} />
               </div>
 
               <div>
-                <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                <h3 className="font-medium text-[15px] text-[#1a1718] dark:text-white">
                   {t("voiceClone.sampleSuccess")}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-[12px] text-[#686d76] dark:text-slate-400 mt-1">
                   {t("voiceClone.sampleDuration", { seconds: recordingSeconds })}
                 </p>
               </div>
 
               {/* Audio Playback Element */}
               {recordedAudioUrl && (
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center">
+                <div className="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.07] dark:border-white/[0.08] flex items-center justify-center">
                   <audio ref={previewAudioRef} src={recordedAudioUrl} controls className="w-full h-10 rounded-lg" />
                 </div>
               )}
@@ -513,18 +517,18 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
                     cleanupMedia();
                     setStep("record");
                   }}
-                  className="px-4 py-3 rounded-2xl border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-all"
+                  className="px-4 py-2.5 rounded-full border border-black/[0.1] dark:border-white/[0.12] text-[#1a1718] dark:text-slate-200 font-medium text-[12.5px] flex items-center justify-center gap-2 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-95 transition-all cursor-pointer"
                 >
-                  <RotateCcw size={15} />
+                  <RotateCcw size={14} strokeWidth={1.6} />
                   <span>{t("settings.rerecord")}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleExtractEmbedding}
-                  className="px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-500 to-fuchsia-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-brand-500/25 hover:opacity-95 active:scale-95 transition-all"
+                  className="px-4 py-2.5 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] font-medium text-[12.5px] flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all cursor-pointer"
                 >
-                  <Sparkles size={15} />
+                  <VoxLogo size={14} />
                   <span>{t("voiceClone.activateVoice")}</span>
                 </button>
               </div>
@@ -534,15 +538,15 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
           {/* STEP 3: EXTRACTING NEURAL EMBEDDING */}
           {step === "extracting" && (
             <div className="py-12 text-center space-y-4 animate-fade-in">
-              <div className="relative w-20 h-20 mx-auto flex items-center justify-center">
-                <div className="absolute inset-0 rounded-full border-4 border-brand-500/20 border-t-brand-500 animate-spin" />
-                <Sparkles size={32} className="text-brand-500 animate-pulse" />
+              <div className="relative w-18 h-18 mx-auto flex items-center justify-center">
+                <div className="absolute inset-0 rounded-full border-3 border-[#46a5d8]/20 border-t-[#2b6aa3] animate-spin" />
+                <VoxLogo size={24} className="text-[#2b6aa3] dark:text-[#7cc2ec]" />
               </div>
               <div>
-                <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                <h3 className="font-medium text-[15px] text-[#1a1718] dark:text-white">
                   {t("voiceClone.extracting")}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
+                <p className="text-[12px] text-[#686d76] dark:text-slate-400 mt-1 max-w-sm mx-auto">
                   {t("voiceClone.extractingDesc")}
                 </p>
               </div>
@@ -553,25 +557,25 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
           {step === "test" && (
             <div className="space-y-5 animate-fade-in py-2">
               <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
-                  <CheckCircle2 size={20} />
+                <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                  <CheckCircle2 size={18} strokeWidth={1.6} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-xs text-emerald-800 dark:text-emerald-300">
+                  <h4 className="font-medium text-[12.5px] text-emerald-800 dark:text-emerald-300">
                     {t("voiceClone.cloneReady")}
                   </h4>
-                  <p className="text-[11px] text-emerald-700/80 dark:text-emerald-400 mt-0.5">
+                  <p className="text-[11px] font-mono text-emerald-700/80 dark:text-emerald-400 mt-0.5">
                     Tensor shape: [1, 768] (torch.bfloat16) registered with model vachana-vc-v1.
                   </p>
                 </div>
               </div>
 
               {/* Preview Audio Play Box */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-center space-y-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.07] dark:border-white/[0.08] text-center space-y-3">
+                <span className="section-eyebrow block">
                   {t("voiceClone.testSample")}
                 </span>
-                <p className="text-xs italic text-slate-700 dark:text-slate-300">
+                <p className="text-[12.5px] italic text-[#4a4e57] dark:text-slate-300">
                   "{t("spoken.samplePreviewClone")}"
                 </p>
 
@@ -580,14 +584,14 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
                     type="button"
                     onClick={() => handleTestClonedVoice()}
                     disabled={isTestingVoice}
-                    className="px-4 py-2.5 rounded-xl bg-brand-500 text-white text-xs font-bold flex items-center gap-2 hover:bg-brand-600 active:scale-95 transition-all shadow-md shadow-brand-500/25"
+                    className="px-4 py-2 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] text-[12px] font-medium flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all cursor-pointer"
                   >
                     {isTestingVoice ? (
-                      <Loader2 size={15} className="animate-spin" />
+                      <Loader2 size={14} className="animate-spin" />
                     ) : isPlayingTest ? (
-                      <Square size={14} className="fill-current" />
+                      <Square size={13} className="fill-current" />
                     ) : (
-                      <Play size={14} className="fill-current" />
+                      <Play size={13} className="fill-current" />
                     )}
                     <span>{isPlayingTest ? "Playing Cloned Voice..." : "Replay Sample"}</span>
                   </button>
@@ -602,18 +606,18 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
                     cleanupMedia();
                     setStep("record");
                   }}
-                  className="px-4 py-3 rounded-2xl border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-all"
+                  className="px-4 py-2.5 rounded-full border border-black/[0.1] dark:border-white/[0.12] text-[#1a1718] dark:text-slate-200 font-medium text-[12.5px] flex items-center justify-center gap-2 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-95 transition-all cursor-pointer"
                 >
-                  <RotateCcw size={15} />
+                  <RotateCcw size={14} strokeWidth={1.6} />
                   <span>{t("voiceClone.discardRetry")}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleSaveAndActivate}
-                  className="px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-brand-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 hover:opacity-95 active:scale-95 transition-all"
+                  className="px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-[12.5px] flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer"
                 >
-                  <Check size={16} />
+                  <Check size={15} strokeWidth={1.8} />
                   <span>{t("voiceClone.activateVoice")}</span>
                 </button>
               </div>
@@ -623,11 +627,11 @@ export default function VoiceCloneModal({ isOpen, onClose }) {
           {/* STEP 5: SUCCESS TOAST */}
           {step === "success" && (
             <div className="py-10 text-center space-y-3 animate-scale-up">
-              <div className="w-16 h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/30">
-                <Check size={32} />
+              <div className="w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto">
+                <Check size={28} strokeWidth={1.8} />
               </div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white">{t("voiceClone.updatedTitle")}</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto">
+              <h3 className="font-medium text-[16px] text-[#1a1718] dark:text-white">{t("voiceClone.updatedTitle")}</h3>
+              <p className="text-[12.5px] text-[#686d76] dark:text-slate-400 max-w-xs mx-auto">
                 {t("voiceClone.updatedDesc")}
               </p>
             </div>

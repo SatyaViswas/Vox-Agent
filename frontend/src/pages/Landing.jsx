@@ -2,26 +2,33 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
+  Activity,
   ArrowRight,
-  Globe2,
+  GitBranch,
   Loader2,
   Mic,
   Moon,
-  Radio,
-  Sparkles,
   Sun,
-  Zap,
+  Workflow,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import useSpeechRecognition from "../hooks/useSpeechRecognition";
+import VoxLogo from "../components/shared/VoxLogo";
 
 const QUICK_PROMPTS = [
-  "🚀 Push my local changes with an AI commit message",
-  "📑 Push changes and open a pull request on GitHub",
-  "☕ Generate daily standup from my git commits",
+  "Push local changes with an AI commit message",
+  "Push changes and open a pull request on GitHub",
+  "Generate daily standup from my git commits",
   "Email me daily sheets report",
   "Send Telegram alert when form submitted",
+];
+
+const NAV_DESTINATIONS = [
+  { label: "Studio", to: "/studio" },
+  { label: "Agents", to: "/agents" },
+  { label: "Vault", to: "/vault" },
+  { label: "Knowledge", to: "/knowledge" },
 ];
 
 export default function Landing() {
@@ -42,7 +49,6 @@ export default function Landing() {
       const clean = (text || "").trim();
       if (!clean) return;
       setPrompt(clean);
-      // Auto-navigate to studio with the spoken prompt
       startGuestSession();
       navigate("/studio", { state: { initialPrompt: clean } });
     },
@@ -50,31 +56,31 @@ export default function Landing() {
 
   const FEATURES = [
     {
-      icon: Zap,
+      icon: Mic,
       title: t("landing.features.automationTitle"),
       description: t("landing.features.automationDesc"),
     },
     {
-      icon: Sparkles,
+      icon: Workflow,
       title: t("landing.features.blueprintTitle"),
       description: t("landing.features.blueprintDesc"),
     },
     {
-      icon: Mic,
+      icon: Activity,
       title: t("landing.features.voiceTitle"),
       description: t("landing.features.voiceDesc"),
     },
   ];
 
-  const handleTryGuest = () => {
+  const handleTryGuest = (target = "/studio") => {
     startGuestSession();
-    navigate("/studio");
+    navigate(target);
   };
 
   const handleQuickPrompt = (e) => {
     e.preventDefault();
     if (!prompt.trim()) {
-      handleTryGuest();
+      handleTryGuest("/studio");
       return;
     }
     startGuestSession();
@@ -87,117 +93,161 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-[100dvh] relative overflow-x-hidden flex flex-col justify-between selection:bg-brand-500/20">
-      {/* Background ambient glowing orbs */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-32 -left-32 w-80 sm:w-[36rem] h-80 sm:h-[36rem] rounded-full bg-brand-500/20 blur-[90px]" />
-        <div className="absolute top-1/3 -right-32 w-72 sm:w-[32rem] h-72 sm:h-[32rem] rounded-full bg-fuchsia-500/20 blur-[90px]" />
-        <div className="absolute -bottom-32 left-1/3 w-80 sm:w-[34rem] h-80 sm:h-[34rem] rounded-full bg-indigo-500/15 blur-[90px]" />
+    <div className="min-h-[100dvh] relative overflow-x-hidden flex flex-col justify-between bg-[#f3f5f8] dark:bg-[#0d0f13] text-[#1a1718] dark:text-[#f1f3f6] selection:bg-[#46a5d8]/20">
+      {/* Architectural faint grid & calm atmospheric sky-mist horizon */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="absolute inset-0 bg-arch-grid opacity-95" />
+        <div
+          className="absolute inset-x-0 bottom-0 h-[52vh] dark:hidden"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(243, 245, 248, 0) 0%, rgba(196, 229, 250, 0.42) 62%, rgba(243, 245, 248, 0.92) 100%)",
+          }}
+        />
+        <div
+          className="hidden dark:block absolute inset-x-0 bottom-0 h-[52vh]"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 70% at 50% 85%, rgba(70, 165, 216, 0.1) 0%, transparent 75%)",
+          }}
+        />
       </div>
 
-      {/* Mobile-Native App Bar Header */}
-      <header className="flex items-center justify-between px-4 sm:px-8 h-16 sm:h-20 shrink-0 pt-[env(safe-area-inset-top,0px)]">
-        <div className="flex items-center gap-2.5">
-          <div className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white shadow-sm shadow-brand-500/30">
-            <Sparkles size={19} />
-          </div>
-          <span className="font-bold text-base sm:text-lg tracking-tight">
-            VoxAgent<span className="text-brand-500">.</span>
-          </span>
-        </div>
+      {/* Floating 3-Part Frosted Header */}
+      <header className="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-8 pt-[max(env(safe-area-inset-top),1rem)] sm:pt-6">
+        <div className="flex items-center justify-between gap-3">
+          {/* Brand Pill */}
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            className="glass-pill-rail flex items-center gap-2 rounded-full pl-2 pr-3.5 py-1.5 cursor-pointer hover:border-[#9abce8] transition-colors"
+          >
+            <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317]">
+              <VoxLogo size={15} />
+            </span>
+            <span className="font-medium text-[14px] tracking-[-0.02em]">
+              VoxAgent<span className="text-[#46a5d8]">.</span>
+            </span>
+          </button>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            onClick={toggleTheme}
-            aria-label={t("header.toggleTheme")}
-            className="flex items-center justify-center w-10 h-10 rounded-xl text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all touch-manipulation"
+          {/* Center Frosted Navigation Capsule (Desktop) */}
+          <nav
+            aria-label="Workspace shortcuts"
+            className="hidden md:flex items-center gap-1 rounded-full glass-pill-rail p-1"
           >
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          <button
-            onClick={() => navigate("/auth")}
-            className="rounded-xl border border-slate-300/70 dark:border-white/15 px-4 py-2 text-xs sm:text-sm font-semibold hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all touch-manipulation min-h-[38px]"
-          >
-            {t("landing.signIn")}
-          </button>
+            {NAV_DESTINATIONS.map((item, index) => (
+              <button
+                key={item.to}
+                type="button"
+                onClick={() => handleTryGuest(item.to)}
+                className={`rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.06em] transition-colors cursor-pointer ${index === 0
+                    ? "bg-[#dceefb]/85 dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5]"
+                    : "text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                  }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Right Auth & Theme Cluster */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={t("header.toggleTheme")}
+              className="glass-pill-rail flex items-center justify-center w-9 h-9 rounded-full text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white active:scale-95 transition-all touch-manipulation cursor-pointer"
+            >
+              {theme === "dark" ? (
+                <Sun size={15} strokeWidth={1.6} />
+              ) : (
+                <Moon size={15} strokeWidth={1.6} />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/auth")}
+              className="glass-pill-rail rounded-full px-4 min-h-[36px] text-[12px] font-medium uppercase tracking-[0.05em] text-[#1a1718] dark:text-slate-100 hover:border-[#9abce8] dark:hover:border-white/25 active:scale-95 transition-all touch-manipulation cursor-pointer"
+            >
+              {t("landing.signIn")}
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Main Hero Container */}
-      <main className="flex-1 px-4 sm:px-8 pt-8 sm:pt-16 pb-12 flex flex-col items-center text-center max-w-4xl mx-auto w-full">
-        {/* Live Status Pill */}
-        <div className="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-6 shadow-xs border border-brand-500/20">
-          <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+      <main className="relative z-10 flex-1 px-4 sm:px-8 pt-10 sm:pt-16 pb-12 flex flex-col items-center text-center max-w-4xl mx-auto w-full">
+        {/* Calm Status Pill */}
+        <div className="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1 text-[11.5px] font-medium text-[#4a4e57] dark:text-slate-300 mb-6">
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
           <span>{t("landing.noSignup")}</span>
         </div>
 
-        {/* Hero Title */}
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-3xl leading-[1.15]">
+        {/* Hero Title — crisp light editorial proportions */}
+        <h1 className="text-[clamp(2rem,1.45rem+2.2vw,3rem)] font-light tracking-[-0.028em] max-w-2xl leading-[1.1] text-[#23252a] dark:text-slate-100 [text-wrap:balance]">
           {t("landing.heroTitlePrefix")}{" "}
-          <span className="bg-gradient-to-r from-brand-500 via-indigo-500 to-fuchsia-500 bg-clip-text text-transparent">
+          <span className="text-gradient font-normal">
             {t("landing.heroTitleHighlight")}
           </span>
         </h1>
 
         {/* Hero Subtitle */}
-        <p className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+        <p className="mt-4 max-w-lg text-[14px] sm:text-[15px] text-[#5c616b] dark:text-slate-400 leading-[1.6] [text-wrap:pretty]">
           {t("landing.heroSubtitle")}
         </p>
 
-        {/* Voice-First Quick Prompt Box */}
-        <form onSubmit={handleQuickPrompt} className="mt-8 sm:mt-10 w-full max-w-xl">
+        {/* Voice-First Quick Prompt Capsule */}
+        <form onSubmit={handleQuickPrompt} className="mt-8 w-full max-w-xl">
           <div
-            className={`glass-panel rounded-2xl flex items-center gap-2 p-2 pl-4 transition-all shadow-md border ${
-              isRecording
-                ? "border-emerald-500 ring-2 ring-emerald-500/30"
-                : "border-slate-200/80 dark:border-white/15 focus-within:ring-2 focus-within:ring-brand-400/50"
-            }`}
+            className={`glass-panel rounded-2xl flex items-center gap-2 p-1.5 pl-4 transition-all ${isRecording
+                ? "border-emerald-500/60 ring-2 ring-emerald-500/20"
+                : "focus-within:border-[#7fb5e8] dark:focus-within:border-[#46a5d8]/50 focus-within:shadow-[0_6px_24px_rgba(43,106,163,0.09)]"
+              }`}
           >
             <input
               value={isRecording ? interimTranscript || "Listening to your prompt..." : prompt}
               onChange={(e) => setPrompt(e.target.value)}
               type="text"
               placeholder={t("landing.promptPlaceholder")}
-              className={`flex-1 bg-transparent outline-none text-base placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
-                isRecording ? "text-emerald-600 dark:text-emerald-400 font-medium" : ""
-              }`}
+              className={`flex-1 bg-transparent outline-none text-[14px] placeholder:text-[#8b9099] dark:placeholder:text-slate-500 ${isRecording ? "text-emerald-700 dark:text-emerald-400 font-medium" : ""
+                }`}
             />
 
             {/* Voice Mic Button */}
             <button
               type="button"
               onClick={() => toggleRecording()}
-              className={`flex items-center justify-center w-10 h-10 rounded-xl transition-all active:scale-95 touch-manipulation shrink-0 ${
-                isRecording
-                  ? "bg-emerald-500 text-white animate-pulse shadow-md shadow-emerald-500/40"
+              className={`flex items-center justify-center w-9 h-9 rounded-full transition-all active:scale-95 touch-manipulation shrink-0 cursor-pointer ${isRecording
+                  ? "bg-emerald-500 text-white animate-voice-glow"
                   : isProcessing
-                  ? "bg-brand-500/20 text-brand-500"
-                  : "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 hover:text-brand-500"
-              }`}
+                    ? "bg-[#dceefb] text-[#2b6aa3]"
+                    : "bg-black/[0.04] dark:bg-white/[0.06] text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white"
+                }`}
               title="Speak your workflow with Gnani Prisma"
               aria-label="Speak workflow"
             >
               {isProcessing ? (
-                <Loader2 size={18} className="animate-spin text-brand-500" />
+                <Loader2 size={16} strokeWidth={1.6} className="animate-spin text-[#2b6aa3]" />
               ) : (
-                <Mic size={18} className={isRecording ? "animate-bounce" : ""} />
+                <Mic size={16} strokeWidth={1.6} />
               )}
             </button>
 
-            {/* Submit Arrow CTA */}
+            {/* Primary Charcoal Capsule CTA with Aqua Dot */}
             <button
               type="submit"
-              className="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-brand-500 to-indigo-600 hover:from-brand-600 hover:to-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 transition-all shrink-0 min-h-[40px] shadow-sm shadow-brand-500/25 touch-manipulation"
+              className="flex items-center justify-center gap-2 rounded-full bg-[#1a1718] dark:bg-white hover:bg-[#2d2b2c] dark:hover:bg-slate-200 active:scale-[0.98] text-white dark:text-[#111317] text-[13px] font-medium px-4 py-2 transition-all shrink-0 min-h-[38px] touch-manipulation cursor-pointer"
             >
               <span className="hidden sm:inline">{t("landing.runIt")}</span>
-              <ArrowRight size={16} />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7ec8f2] dark:bg-[#2b6aa3] hidden sm:inline-block" />
+              <ArrowRight size={15} strokeWidth={1.6} className="sm:hidden" />
             </button>
           </div>
         </form>
 
-        {/* Quick prompt suggestion chips */}
-        <div className="flex items-center justify-center gap-1.5 flex-wrap mt-3 max-w-xl">
-          <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider mr-1">
+        {/* Quick Prompt Hairline Chips */}
+        <div className="flex items-center justify-center gap-1.5 flex-wrap mt-3.5 max-w-2xl">
+          <span className="text-[11px] font-medium text-[#7a7f88] uppercase tracking-[0.06em] mr-1">
             Try:
           </span>
           {QUICK_PROMPTS.map((p) => (
@@ -205,43 +255,50 @@ export default function Landing() {
               key={p}
               type="button"
               onClick={() => handleChipClick(p)}
-              className="px-2.5 py-1 rounded-full text-xs bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-brand-500/30 hover:text-brand-500 border border-transparent transition-all touch-manipulation active:scale-95 truncate max-w-[260px]"
+              className="px-3 py-1 rounded-full text-[12px] glass text-[#4a4e57] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white hover:border-[#9abce8] dark:hover:border-white/25 transition-all touch-manipulation active:scale-95 truncate max-w-[270px] cursor-pointer"
             >
-              "{p}"
+              {p}
             </button>
           ))}
         </div>
 
-        {/* Prominent Instant Guest CTA */}
-        <button
-          onClick={handleTryGuest}
-          className="mt-7 inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-brand-500 via-indigo-600 to-fuchsia-600 text-white font-bold text-sm sm:text-base px-8 py-3.5 shadow-lg shadow-brand-500/30 hover:shadow-brand-500/40 active:scale-[0.98] transition-all touch-manipulation min-h-[48px] w-full sm:w-auto"
-        >
-          <Zap size={18} />
-          <span>{t("landing.tryGuestMode")}</span>
-        </button>
+        {/* Secondary Workspace Entry */}
+        <div className="mt-7 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => handleTryGuest("/studio")}
+            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] font-medium text-[13.5px] px-6 py-2.5 hover:bg-[#2d2b2c] dark:hover:bg-slate-200 active:scale-[0.98] transition-all touch-manipulation min-h-[40px] cursor-pointer"
+          >
+            <GitBranch size={15} strokeWidth={1.6} className="text-[#8ec8ea] dark:text-[#2b6aa3]" />
+            <span>{t("landing.tryGuestMode")}</span>
+          </button>
+        </div>
 
-        {/* Feature Cards Grid */}
-        <div className="mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 w-full max-w-4xl text-left">
+        {/* 3-Column Bento Feature Cards */}
+        <div className="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-4xl text-left">
           {FEATURES.map(({ icon: Icon, title, description }) => (
             <div
               key={title}
-              className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200/70 dark:border-white/10 shadow-xs hover:border-brand-400/30 transition-all"
+              className="glass-panel glass-card-hover p-5 flex flex-col gap-3"
             >
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 mb-3 sm:mb-4">
-                <Icon size={20} />
+              <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#e7f2fb] dark:bg-[#46a5d8]/15 text-[#2b6aa3] dark:text-[#7cc2ec] border border-[#c5d7f2]/70 dark:border-[#46a5d8]/25">
+                <Icon size={17} strokeWidth={1.55} />
               </div>
-              <h3 className="font-bold text-sm sm:text-base mb-1.5">{title}</h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                {description}
-              </p>
+              <div>
+                <h2 className="font-medium text-[15px] tracking-[-0.015em] text-[#1a1718] dark:text-slate-100 mb-1">
+                  {title}
+                </h2>
+                <p className="text-[13px] text-[#5c616b] dark:text-slate-400 leading-[1.55]">
+                  {description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="px-6 py-4 text-center text-xs text-slate-400 border-t border-slate-200/50 dark:border-white/5 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]">
+      {/* Minimal Footer */}
+      <footer className="relative z-10 px-6 py-4 text-center text-[12px] text-[#7a7f88] dark:text-slate-500 border-t border-black/[0.05] dark:border-white/[0.06] pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]">
         <p>VoxAgent © {new Date().getFullYear()} · Voice-Directed Autonomous AI Workforce</p>
       </footer>
     </div>

@@ -54,7 +54,7 @@ export default function PortalSessionFormModal({ open, mode, initialName, lockNa
   // orphaned browser window and in-memory session behind.
   useEffect(() => {
     return () => {
-      if (sessionId) cancelBrowserLogin(sessionId).catch(() => {});
+      if (sessionId) cancelBrowserLogin(sessionId).catch(() => { });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId]);
@@ -114,7 +114,7 @@ export default function PortalSessionFormModal({ open, mode, initialName, lockNa
     setSessionId(null);
     setPhase("idle");
     setIsMobileSession(false);
-    if (sid) await cancelBrowserLogin(sid).catch(() => {});
+    if (sid) await cancelBrowserLogin(sid).catch(() => { });
   };
 
   const handleAdvancedSubmit = async (e) => {
@@ -150,20 +150,20 @@ export default function PortalSessionFormModal({ open, mode, initialName, lockNa
 
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={waiting ? undefined : onClose} />
-      <div className="relative bg-white dark:bg-[#13131a] border border-slate-200 dark:border-white/10 rounded-2xl shadow-xl w-full max-w-md p-6 flex flex-col gap-4 text-slate-900 dark:text-slate-100">
+      <div className="absolute inset-0 bg-black/35 dark:bg-black/60 backdrop-blur-[5px]" onClick={waiting ? undefined : onClose} />
+      <div className="relative glass-panel shadow-2xl w-full max-w-md p-6 flex flex-col gap-4 text-[#1a1718] dark:text-slate-100">
         <div className="flex items-center justify-between">
-          <h2 className="font-semibold">
+          <h2 className="font-medium text-[15px] tracking-[-0.015em]">
             {isEdit ? t("vault.portalModal.updateTitle") : t("vault.portalModal.createTitle")}
           </h2>
           {!waiting && (
             <button
               type="button"
               onClick={onClose}
-              className="flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:bg-slate-900/5 dark:hover:bg-white/5"
+              className="flex items-center justify-center w-8 h-8 rounded-full border border-black/[0.08] dark:border-white/[0.1] text-[#686d76] hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] cursor-pointer"
               aria-label={t("common.close")}
             >
-              <X size={18} />
+              <X size={15} strokeWidth={1.6} />
             </button>
           )}
         </div>
@@ -257,34 +257,34 @@ export default function PortalSessionFormModal({ open, mode, initialName, lockNa
             </button>
 
             {advancedOpen && (
-              <form onSubmit={handleAdvancedSubmit} className="flex flex-col gap-3 rounded-lg border border-slate-200/70 dark:border-white/10 p-3">
+              <form onSubmit={handleAdvancedSubmit} className="flex flex-col gap-3 rounded-2xl border border-black/[0.08] dark:border-white/[0.1] p-3.5 bg-black/[0.02] dark:bg-white/[0.02]">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-xs font-medium text-slate-600 dark:text-slate-300">{t("vault.portalModal.usernameLabel")}</label>
+                    <label className="text-[12px] font-medium text-[#4a4e57] dark:text-slate-300">{t("vault.portalModal.usernameLabel")}</label>
                     <input
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
                       placeholder={t("vault.portalModal.usernamePlaceholder")}
-                      className="rounded-lg border border-slate-300/70 dark:border-white/15 bg-white/70 dark:bg-black/20 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400/50"
+                      className="rounded-xl border border-black/[0.09] dark:border-white/[0.12] bg-white/80 dark:bg-black/25 px-3 py-2 text-[13px] outline-none focus:border-[#46a5d8]"
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-xs font-medium text-slate-600 dark:text-slate-300">{t("vault.portalModal.passwordLabel")}</label>
+                    <label className="text-[12px] font-medium text-[#4a4e57] dark:text-slate-300">{t("vault.portalModal.passwordLabel")}</label>
                     <input
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       type="password"
                       placeholder={t("vault.portalModal.passwordPlaceholder")}
-                      className="rounded-lg border border-slate-300/70 dark:border-white/15 bg-white/70 dark:bg-black/20 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400/50"
+                      className="rounded-xl border border-black/[0.09] dark:border-white/[0.12] bg-white/80 dark:bg-black/25 px-3 py-2 text-[13px] outline-none focus:border-[#46a5d8]"
                     />
                   </div>
                 </div>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center justify-center gap-2 rounded-lg border border-slate-300/70 dark:border-white/15 hover:bg-slate-900/5 dark:hover:bg-white/5 disabled:opacity-60 text-slate-700 dark:text-slate-200 text-sm font-medium py-2 transition-colors"
+                  className="flex items-center justify-center gap-2 rounded-full border border-black/[0.1] dark:border-white/[0.14] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] disabled:opacity-60 text-[#1a1718] dark:text-slate-200 text-[12.5px] font-medium py-2 transition-colors cursor-pointer"
                 >
-                  {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+                  {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} strokeWidth={1.6} />}
                   {saving ? t("vault.portalModal.saving") : t("vault.portalModal.save")}
                 </button>
               </form>

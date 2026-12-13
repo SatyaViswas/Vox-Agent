@@ -47,29 +47,35 @@ function LastRunIndicator({ lastRun, loading }) {
 
   if (loading) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-        <Loader2 size={12} className="animate-spin text-brand-500" />
+      <span className="inline-flex items-center gap-1.5 text-[11.5px] text-[#686d76] dark:text-slate-400">
+        <Loader2 size={12} className="animate-spin text-[#2b6aa3] dark:text-[#7cc2ec]" />
         {t("agentCard.checkingLastRun")}
       </span>
     );
   }
   if (!lastRun) {
-    return <span className="text-xs text-slate-400 font-medium">{t("agentCard.neverRunYet")}</span>;
+    return <span className="text-[11.5px] text-[#7a7f88] font-medium">{t("agentCard.neverRunYet")}</span>;
   }
   const isNeedsInput = lastRun.status === "needs_input";
   const success = lastRun.status === "success";
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-0.5 rounded-full ${
+      className={`inline-flex items-center gap-1.5 text-[11.5px] font-medium px-2.5 py-0.5 rounded-full ${
         isNeedsInput
-          ? "bg-brand-500/10 text-brand-600 dark:text-brand-400"
+          ? "bg-amber-500/10 text-amber-700 dark:text-amber-400"
           : success
-          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
           : "bg-red-500/10 text-red-600 dark:text-red-400"
       }`}
     >
-      {isNeedsInput ? <Clock size={12} /> : success ? <CheckCircle2 size={12} /> : <XCircle size={12} />}
+      {isNeedsInput ? (
+        <Clock size={11} strokeWidth={1.6} />
+      ) : success ? (
+        <CheckCircle2 size={11} strokeWidth={1.6} />
+      ) : (
+        <XCircle size={11} strokeWidth={1.6} />
+      )}
       {isNeedsInput ? t("agentCard.paused") : success ? t("agentCard.success") : t("agentCard.failed")}
       {timeAgo && <span className="font-normal opacity-80">· {timeAgo}</span>}
     </span>
@@ -109,30 +115,30 @@ export default function AgentCard({
   const TriggerIcon = isEvent ? Webhook : isScheduled ? Clock : Zap;
 
   return (
-    <div className="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 border border-slate-200/70 dark:border-white/10 hover:border-brand-500/40 transition-all shadow-sm hover:shadow-md">
+    <div className="glass-panel glass-card-hover p-4 sm:p-5 flex flex-col justify-between gap-3.5">
       {/* Top Header Row */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2.5 min-w-0">
           <div
-            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${
+            className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${
               isEvent
                 ? isListening && isActive
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-2 ring-emerald-500/30"
-                  : "bg-slate-200/60 dark:bg-white/10 text-slate-500"
+                  ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-400"
+                  : "bg-black/[0.03] dark:bg-white/[0.06] border-black/[0.06] dark:border-white/[0.08] text-[#686d76]"
                 : isScheduled
                 ? isActive
-                  ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 ring-2 ring-indigo-500/30"
-                  : "bg-slate-200/60 dark:bg-white/10 text-slate-500"
-                : "bg-brand-500/15 text-brand-600 dark:text-brand-400"
+                  ? "bg-[#dceefb]/80 dark:bg-[#46a5d8]/15 border-[#b9cef8] dark:border-[#46a5d8]/30 text-[#1e5587] dark:text-[#8fd0f5]"
+                  : "bg-black/[0.03] dark:bg-white/[0.06] border-black/[0.06] dark:border-white/[0.08] text-[#686d76]"
+                : "bg-[#e7f2fb] dark:bg-[#46a5d8]/15 border-[#c5d7f2] dark:border-[#46a5d8]/30 text-[#2b6aa3] dark:text-[#7cc2ec]"
             }`}
           >
-            <TriggerIcon size={18} />
+            <TriggerIcon size={16} strokeWidth={1.6} />
           </div>
           <div className="min-w-0">
-            <h3 className="font-semibold text-sm sm:text-base tracking-tight truncate leading-tight">
+            <h3 className="font-medium text-[14.5px] tracking-[-0.015em] text-[#1a1718] dark:text-slate-100 truncate leading-snug">
               {agent.title}
             </h3>
-            <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+            <div className="flex items-center gap-1.5 text-[12px] text-[#686d76] dark:text-slate-400 mt-0.5 truncate">
               {isEvent ? (
                 <span className="truncate">{eventTriggerDescription}</span>
               ) : (
@@ -154,24 +160,24 @@ export default function AgentCard({
       </div>
 
       {/* Prompt Summary */}
-      <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+      <p className="text-[12.5px] text-[#4a4e57] dark:text-slate-300 line-clamp-2 leading-[1.55]">
         {agent.original_prompt || agent.json_blueprint?.original_prompt || agent.title}
       </p>
 
       {/* Route Badges */}
       <RouteBadges blueprint={agent.json_blueprint} />
 
-      {/* Live Event Indicator (if active event) */}
+      {/* Live Event Indicator */}
       {isEvent && isActive && (
         <div
-          className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-xl ${
+          className={`inline-flex items-center gap-1.5 text-[11.5px] font-medium px-2.5 py-1 rounded-full ${
             isListening
-              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-              : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20"
+              ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
+              : "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20"
           }`}
           title={!isListening ? listeningReason : undefined}
         >
-          <Radio size={13} className={`shrink-0 ${isListening ? "animate-pulse" : ""}`} />
+          <Radio size={12} strokeWidth={1.6} className="shrink-0" />
           <span className="truncate">
             {isListening ? t("agentCard.listeningLive") : t("agentCard.notListening")}
             {!isListening && listeningReason && ` · ${listeningReason}`}
@@ -182,58 +188,58 @@ export default function AgentCard({
       {/* Last Run Status */}
       <div className="flex items-center justify-between gap-2 pt-0.5">
         <LastRunIndicator lastRun={lastRun} loading={lastRunLoading} />
-        <span className="text-[11px] text-slate-400 font-mono">
+        <span className="text-[11px] text-[#7a7f88] font-mono tabular-nums">
           {(agent.json_blueprint?.steps || []).length} steps
         </span>
       </div>
 
       {/* Action Footer */}
-      <div className="flex items-center gap-2 pt-3 border-t border-slate-200/70 dark:border-white/10">
+      <div className="flex items-center gap-2 pt-3 border-t border-black/[0.06] dark:border-white/[0.08]">
         <button
           onClick={() => onRunNow(agent)}
           disabled={isRunning}
           title={t("agentCard.runNow")}
-          className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-indigo-600 hover:from-brand-600 hover:to-indigo-700 active:scale-[0.98] disabled:opacity-50 text-white text-xs sm:text-sm font-semibold min-h-[44px] shadow-sm shadow-brand-500/20 transition-all touch-manipulation"
+          className="flex-1 flex items-center justify-center gap-2 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 active:scale-[0.98] disabled:opacity-50 text-white dark:text-[#111317] text-[12.5px] font-medium min-h-[38px] transition-all touch-manipulation cursor-pointer"
         >
-          {isRunning ? <Loader2 size={16} className="animate-spin" /> : <PlayCircle size={16} />}
+          {isRunning ? <Loader2 size={14} className="animate-spin" /> : <PlayCircle size={14} strokeWidth={1.6} />}
           <span>{isRunning ? t("agentCard.running") : t("agentCard.runNow")}</span>
         </button>
 
         <button
           onClick={() => onEdit(agent)}
           title={t("agentCard.editAgent")}
-          className="flex items-center justify-center w-11 h-11 rounded-xl border border-slate-300/70 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:text-brand-500 hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all shrink-0 touch-manipulation"
+          className="flex items-center justify-center w-9 h-9 rounded-full border border-black/[0.09] dark:border-white/[0.12] text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-95 transition-all shrink-0 touch-manipulation cursor-pointer"
           aria-label={t("agentCard.editAgent")}
         >
-          <Pencil size={16} />
+          <Pencil size={14} strokeWidth={1.6} />
         </button>
 
         <button
           onClick={() => onViewHistory(agent)}
           title={t("agentCard.viewHistory")}
-          className="flex items-center justify-center w-11 h-11 rounded-xl border border-slate-300/70 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:text-brand-500 hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all shrink-0 touch-manipulation"
+          className="flex items-center justify-center w-9 h-9 rounded-full border border-black/[0.09] dark:border-white/[0.12] text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-95 transition-all shrink-0 touch-manipulation cursor-pointer"
           aria-label={t("agentCard.viewHistory")}
         >
-          <History size={16} />
+          <History size={14} strokeWidth={1.6} />
         </button>
 
         <button
           onClick={handleDeleteClick}
           title={confirmingDelete ? t("agentCard.confirmDelete") : t("agentCard.deleteAgent")}
-          className={`flex items-center justify-center h-11 rounded-xl border transition-all shrink-0 touch-manipulation active:scale-95 ${
+          className={`flex items-center justify-center h-9 rounded-full border transition-all shrink-0 touch-manipulation active:scale-95 cursor-pointer ${
             confirmingDelete
-              ? "px-3 border-red-400 bg-red-500 text-white text-xs font-semibold animate-pulse"
-              : "w-11 border-slate-300/70 dark:border-white/15 text-slate-500 hover:text-red-500 hover:bg-red-500/10"
+              ? "px-3 border-red-500 bg-red-600 text-white text-[11.5px] font-medium"
+              : "w-9 border-black/[0.09] dark:border-white/[0.12] text-[#5c616b] dark:text-slate-400 hover:text-red-600 hover:bg-red-500/10"
           }`}
           aria-label={confirmingDelete ? t("agentCard.confirmDelete") : t("agentCard.deleteAgent")}
         >
           {confirmingDelete ? (
             <span className="flex items-center gap-1">
-              <Trash2 size={15} />
+              <Trash2 size={13} strokeWidth={1.6} />
               <span>Del?</span>
             </span>
           ) : (
-            <Trash2 size={16} />
+            <Trash2 size={14} strokeWidth={1.6} />
           )}
         </button>
       </div>

@@ -53,7 +53,7 @@ function StepChip({ entry }) {
   const { icon: Icon, color } = STEP_STATUS_CONFIG[status];
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium bg-slate-900/5 dark:bg-white/5 ${color}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium bg-black/[0.04] dark:bg-white/[0.06] ${color}`}
     >
       <Icon size={11} />
       {t("history.step", { number: entry.step })}
@@ -108,7 +108,7 @@ function StepDetail({ entry }) {
         {expanded ? t("history.hideRawOutput") : t("history.showRawOutput")}
       </button>
       {expanded && (
-        <pre className="mt-1.5 max-h-48 overflow-auto rounded-lg bg-slate-900/5 dark:bg-black/40 p-2.5 text-[11px] leading-relaxed whitespace-pre-wrap break-all border border-slate-200/50 dark:border-white/5 font-mono">
+        <pre className="mt-1.5 max-h-48 overflow-auto rounded-xl bg-black/[0.03] dark:bg-black/40 p-2.5 text-[11px] leading-relaxed whitespace-pre-wrap break-all border border-black/[0.06] dark:border-white/[0.06] font-mono">
           {raw}
         </pre>
       )}
@@ -127,17 +127,16 @@ function RunRow({ run, defaultOpen, onOpenScreenshot }) {
     <div className="rounded-2xl border border-slate-200/70 dark:border-white/10 overflow-hidden bg-white/40 dark:bg-black/15 transition-all">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between gap-3 p-3.5 sm:p-4 text-left hover:bg-slate-900/[0.02] dark:hover:bg-white/[0.02] active:bg-slate-900/[0.05] transition-colors touch-manipulation min-h-[48px]"
+        className="w-full flex items-center justify-between gap-3 p-3.5 sm:p-4 text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.03] active:bg-black/[0.04] transition-colors touch-manipulation min-h-[48px] cursor-pointer"
       >
         <div className="flex items-center gap-2.5 flex-wrap">
           <span
-            className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold ${
-              success
+            className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold ${success
                 ? "text-emerald-600 dark:text-emerald-400"
                 : needsInput
-                ? "text-amber-600 dark:text-amber-400"
-                : "text-red-500 dark:text-red-400"
-            }`}
+                  ? "text-amber-600 dark:text-amber-400"
+                  : "text-red-500 dark:text-red-400"
+              }`}
           >
             {success ? <CheckCircle2 size={16} /> : needsInput ? <HelpCircle size={16} /> : <XCircle size={16} />}
             {success ? t("history.success") : needsInput ? t("history.needsInput") : t("history.failed")}
@@ -226,32 +225,44 @@ export default function HistoryModal({ agent, onClose }) {
       .finally(() => setLoadingMore(false));
   };
 
+  useEffect(() => {
+    if (!agent) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        if (lightboxUrl) setLightboxUrl(null);
+        else onClose?.();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [agent, lightboxUrl, onClose]);
+
   if (!agent) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end sm:justify-center sm:items-center p-0 sm:p-4">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity" onClick={onClose} />
-      
-      <div className="relative glass-panel w-full sm:max-w-2xl max-h-[90dvh] sm:max-h-[85vh] rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl border-t border-slate-200/80 dark:border-white/15 sm:border">
+      <div className="absolute inset-0 bg-black/35 dark:bg-black/60 backdrop-blur-[5px] transition-opacity" onClick={onClose} />
+
+      <div className="relative glass-panel w-full sm:max-w-2xl max-h-[90dvh] sm:max-h-[85vh] rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl text-[#1a1718] dark:text-[#f1f3f6]">
         {/* Mobile drag handle */}
         <div className="sm:hidden pt-3 pb-1 flex justify-center cursor-pointer" onClick={onClose}>
           <div className="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-white/20" />
         </div>
 
-        <div className="flex items-center justify-between px-5 h-14 sm:h-16 border-b border-slate-200/70 dark:border-white/10 shrink-0">
+        <div className="flex items-center justify-between px-5 h-14 border-b border-black/[0.06] dark:border-white/[0.08] shrink-0">
           <div className="min-w-0 pr-2">
-            <h2 className="font-semibold text-base sm:text-lg tracking-tight truncate">{t("history.title")}</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+            <h2 className="font-medium text-[15px] tracking-[-0.015em] truncate">{t("history.title")}</h2>
+            <p className="text-[12px] text-[#686d76] dark:text-slate-400 truncate">
               {agent.title}
               {total > 0 && ` · ${total} run${total === 1 ? "" : "s"}`}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="flex items-center justify-center w-10 h-10 rounded-xl text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all touch-manipulation shrink-0"
+            className="flex items-center justify-center w-8 h-8 rounded-full border border-black/[0.08] dark:border-white/[0.1] text-[#686d76] hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-95 transition-all touch-manipulation shrink-0 cursor-pointer"
             aria-label={t("history.close")}
           >
-            <X size={20} />
+            <X size={15} strokeWidth={1.6} />
           </button>
         </div>
 
@@ -288,7 +299,7 @@ export default function HistoryModal({ agent, onClose }) {
             <button
               onClick={handleLoadMore}
               disabled={loadingMore}
-              className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-300/70 dark:border-white/15 text-sm font-medium py-3 text-slate-700 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 disabled:opacity-60 transition-colors touch-manipulation min-h-[44px]"
+              className="w-full flex items-center justify-center gap-2 rounded-full border border-black/[0.1] dark:border-white/[0.15] text-[13px] font-medium py-2.5 text-[#1a1718] dark:text-slate-300 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] disabled:opacity-60 transition-colors touch-manipulation min-h-[40px] cursor-pointer"
             >
               {loadingMore && <Loader2 size={16} className="animate-spin" />}
               {loadingMore ? t("history.loadingMore") : t("history.loadOlder")}

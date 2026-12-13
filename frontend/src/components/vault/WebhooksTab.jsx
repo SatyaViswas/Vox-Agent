@@ -54,19 +54,22 @@ export default function WebhooksTab() {
   };
 
   return (
-    <div className="flex flex-col gap-4 max-w-3xl">
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          {t("vault.webhooksTab.description")}
-        </p>
+    <div className="flex flex-col gap-5 max-w-4xl">
+      <section className="surface-well p-4 flex items-center justify-between flex-wrap gap-3">
+        <div className="flex flex-col gap-0.5">
+          <span className="section-eyebrow">Outgoing HTTP Endpoints</span>
+          <p className="text-[12.5px] text-[#686d76] dark:text-slate-400">
+            {t("vault.webhooksTab.description")}
+          </p>
+        </div>
         <button
           onClick={() => setFormState({ mode: "create" })}
-          className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-brand-500 to-indigo-600 hover:from-brand-600 hover:to-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 transition-all shadow-sm shadow-brand-500/25 shrink-0 touch-manipulation min-h-[40px]"
+          className="flex items-center gap-1.5 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 active:scale-95 text-white dark:text-[#111317] text-[12.5px] font-medium px-4 py-2 transition-all shrink-0 touch-manipulation min-h-[38px] cursor-pointer"
         >
-          <Plus size={16} />
+          <Plus size={15} strokeWidth={1.6} />
           <span>{t("vault.webhooksTab.newWebhook")}</span>
         </button>
-      </div>
+      </section>
 
       {error && (
         <div className="rounded-2xl border border-red-400/40 bg-red-400/10 px-4 py-3 flex items-center gap-2 text-xs sm:text-sm text-red-600 dark:text-red-400 animate-fadeIn">
@@ -76,73 +79,81 @@ export default function WebhooksTab() {
       )}
 
       {loading ? (
-        <div className="glass-panel rounded-2xl p-10 flex items-center justify-center gap-2 text-sm text-slate-400">
-          <Loader2 size={18} className="animate-spin text-brand-500" />
+        <div className="glass-panel p-10 flex items-center justify-center gap-2 text-[13px] text-[#686d76] dark:text-slate-400">
+          <Loader2 size={18} className="animate-spin text-[#2b6aa3]" />
           <span>{t("vault.webhooksTab.loading")}</span>
         </div>
       ) : webhooks.length === 0 ? (
-        <div className="glass-panel rounded-3xl p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-3 border border-slate-200/70 dark:border-white/10 shadow-sm">
-          <div className="w-14 h-14 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-1">
-            <Link2 size={26} />
+        <div className="glass-panel p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-3">
+          <div className="w-12 h-12 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 flex items-center justify-center mb-1">
+            <Link2 size={20} strokeWidth={1.6} />
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-800 dark:text-white">
+          <h3 className="text-[16px] font-medium text-[#1a1718] dark:text-white">
             {t("vault.webhooksTab.empty")}
           </h3>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
+          <p className="text-[13px] text-[#686d76] dark:text-slate-400 max-w-md">
             Register custom HTTP webhooks with authorization headers to trigger workflow automations.
           </p>
           <button
             onClick={() => setFormState({ mode: "create" })}
-            className="mt-2 flex items-center gap-1.5 rounded-xl bg-brand-500 text-white text-xs font-semibold px-4 py-2.5 hover:bg-brand-600 active:scale-95 transition-all"
+            className="mt-2 flex items-center gap-1.5 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] text-[12.5px] font-medium px-4.5 py-2 hover:opacity-90 active:scale-95 transition-all cursor-pointer"
           >
-            <Plus size={15} />
+            <Plus size={14} strokeWidth={1.6} />
             <span>Create First Webhook</span>
           </button>
         </div>
       ) : (
-        <div className="flex flex-col gap-2.5">
-          {webhooks.map((webhook) => (
-            <div
-              key={webhook.id}
-              className="glass-panel p-4 rounded-2xl flex items-center justify-between gap-3 border border-slate-200/70 dark:border-white/10 shadow-xs hover:border-teal-500/30 transition-all"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 shrink-0">
-                  <Zap size={18} />
+        <section className="flex flex-col gap-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="section-eyebrow">Registered Webhooks</span>
+            <span className="text-[11px] font-mono text-[#7a7f88] dark:text-slate-400">
+              {webhooks.length}
+            </span>
+          </div>
+          <div className="flex flex-col gap-2.5">
+            {webhooks.map((webhook) => (
+              <div
+                key={webhook.id}
+                className="glass-panel glass-card-hover p-4 flex items-center justify-between gap-3 transition-all"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 shrink-0">
+                    <Zap size={16} strokeWidth={1.6} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-medium text-[13.5px] truncate text-[#1a1718] dark:text-slate-100">
+                      {webhook.app_name}
+                    </p>
+                    <p className="text-[11.5px] text-[#686d76] dark:text-slate-400 mt-0.5 truncate">
+                      {t("vault.webhooksTab.updated", {
+                        date: webhook.updated_at
+                          ? new Date(webhook.updated_at).toLocaleDateString()
+                          : t("vault.webhooksTab.recently"),
+                      })}
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <p className="font-semibold text-xs sm:text-sm truncate text-slate-800 dark:text-slate-100">
-                    {webhook.app_name}
-                  </p>
-                  <p className="text-[11px] text-slate-400 mt-0.5 truncate">
-                    {t("vault.webhooksTab.updated", {
-                      date: webhook.updated_at
-                        ? new Date(webhook.updated_at).toLocaleDateString()
-                        : t("vault.webhooksTab.recently"),
-                    })}
-                  </p>
-                </div>
-              </div>
 
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  onClick={() => setFormState({ mode: "edit", name: webhook.app_name })}
-                  title={t("vault.webhooksTab.editWebhook")}
-                  className="flex items-center justify-center w-10 h-10 rounded-xl text-slate-500 hover:text-brand-500 hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all touch-manipulation"
-                >
-                  <Pencil size={15} />
-                </button>
-                <button
-                  onClick={() => handleRemove(webhook)}
-                  title={t("vault.webhooksTab.removeWebhook")}
-                  className="flex items-center justify-center w-10 h-10 rounded-xl text-slate-500 hover:text-red-500 hover:bg-red-500/10 active:scale-95 transition-all touch-manipulation"
-                >
-                  <Trash2 size={15} />
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    onClick={() => setFormState({ mode: "edit", name: webhook.app_name })}
+                    title={t("vault.webhooksTab.editWebhook")}
+                    className="flex items-center justify-center w-9 h-9 rounded-full text-[#5c616b] dark:text-slate-400 hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-95 transition-all touch-manipulation cursor-pointer"
+                  >
+                    <Pencil size={14} strokeWidth={1.6} />
+                  </button>
+                  <button
+                    onClick={() => handleRemove(webhook)}
+                    title={t("vault.webhooksTab.removeWebhook")}
+                    className="flex items-center justify-center w-9 h-9 rounded-full text-[#5c616b] dark:text-slate-400 hover:text-red-500 hover:bg-red-500/10 active:scale-95 transition-all touch-manipulation cursor-pointer"
+                  >
+                    <Trash2 size={14} strokeWidth={1.6} />
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </section>
       )}
 
       <WebhookFormModal

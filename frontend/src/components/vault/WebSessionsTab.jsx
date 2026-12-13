@@ -77,77 +77,79 @@ export default function WebSessionsTab() {
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-        {t("vault.webSessionsTab.description")}
-      </p>
+    <div className="flex flex-col gap-5">
+      {/* Quick Connect Providers Well */}
+      <section className="surface-well p-4 flex flex-col gap-3">
+        <div className="flex items-center justify-between flex-wrap gap-2 px-1">
+          <span className="section-eyebrow">Connect Messaging & Portals</span>
+          <p className="text-[12px] text-[#686d76] dark:text-slate-400">
+            {t("vault.webSessionsTab.description")}
+          </p>
+        </div>
 
-      {/* Mobile-Native Session Quick Action Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-        {/* WhatsApp Web */}
-        <button
-          onClick={() => setQrOpen(true)}
-          className="glass-panel p-3.5 rounded-2xl flex flex-col items-start gap-2 border border-slate-200/70 dark:border-white/10 hover:border-emerald-500/40 active:scale-95 transition-all text-left touch-manipulation group"
-        >
-          <div className="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-            <QrCode size={18} />
-          </div>
-          <div>
-            <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-emerald-500 transition-colors">
-              WhatsApp Web
-            </p>
-            <p className="text-[11px] text-slate-400 mt-0.5">Link via QR code</p>
-          </div>
-        </button>
+        {/* Session Quick Action Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button
+            onClick={() => setQrOpen(true)}
+            className="glass-panel glass-card-hover p-4 flex flex-col items-start gap-2.5 active:scale-[0.99] transition-all text-left touch-manipulation group cursor-pointer"
+          >
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
+              <QrCode size={16} strokeWidth={1.6} />
+            </div>
+            <div>
+              <p className="text-[13.5px] font-medium text-[#1a1718] dark:text-slate-100">
+                WhatsApp Web
+              </p>
+              <p className="text-[11.5px] text-[#686d76] dark:text-slate-400 mt-0.5">Link via QR code</p>
+            </div>
+          </button>
 
-        {/* Telegram Bot */}
-        <button
-          onClick={() => setTelegramMode("bot")}
-          className="glass-panel p-3.5 rounded-2xl flex flex-col items-start gap-2 border border-slate-200/70 dark:border-white/10 hover:border-sky-500/40 active:scale-95 transition-all text-left touch-manipulation group"
-        >
-          <div className="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
-            <Send size={17} />
-          </div>
-          <div>
-            <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-sky-500 transition-colors">
-              Telegram Bot
-            </p>
-            <p className="text-[11px] text-slate-400 mt-0.5">Token authentication</p>
-          </div>
-        </button>
+          <button
+            onClick={() => setTelegramMode("bot")}
+            className="glass-panel glass-card-hover p-4 flex flex-col items-start gap-2.5 active:scale-[0.99] transition-all text-left touch-manipulation group cursor-pointer"
+          >
+            <div className="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20 flex items-center justify-center shrink-0">
+              <Send size={15} strokeWidth={1.6} />
+            </div>
+            <div>
+              <p className="text-[13.5px] font-medium text-[#1a1718] dark:text-slate-100">
+                Telegram Bot
+              </p>
+              <p className="text-[11.5px] text-[#686d76] dark:text-slate-400 mt-0.5">Token authentication</p>
+            </div>
+          </button>
 
-        {/* Telegram Personal Account */}
-        <button
-          onClick={() => setTelegramMode("personal")}
-          className="glass-panel p-3.5 rounded-2xl flex flex-col items-start gap-2 border border-slate-200/70 dark:border-white/10 hover:border-indigo-500/40 active:scale-95 transition-all text-left touch-manipulation group"
-        >
-          <div className="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-            <Send size={17} />
-          </div>
-          <div>
-            <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-indigo-500 transition-colors">
-              Telegram Account
-            </p>
-            <p className="text-[11px] text-slate-400 mt-0.5">Phone & OTP login</p>
-          </div>
-        </button>
+          <button
+            onClick={() => setTelegramMode("personal")}
+            className="glass-panel glass-card-hover p-4 flex flex-col items-start gap-2.5 active:scale-[0.99] transition-all text-left touch-manipulation group cursor-pointer"
+          >
+            <div className="w-9 h-9 rounded-xl bg-[#dceefb] dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5] border border-[#b9cef8] dark:border-[#46a5d8]/25 flex items-center justify-center shrink-0">
+              <Send size={15} strokeWidth={1.6} />
+            </div>
+            <div>
+              <p className="text-[13.5px] font-medium text-[#1a1718] dark:text-slate-100">
+                Telegram Account
+              </p>
+              <p className="text-[11.5px] text-[#686d76] dark:text-slate-400 mt-0.5">Phone & OTP login</p>
+            </div>
+          </button>
 
-        {/* New Portal Session */}
-        <button
-          onClick={() => setFormState({ mode: "create" })}
-          className="glass-panel p-3.5 rounded-2xl flex flex-col items-start gap-2 border border-slate-200/70 dark:border-white/10 hover:border-brand-500/40 active:scale-95 transition-all text-left touch-manipulation group"
-        >
-          <div className="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
-            <Plus size={18} />
-          </div>
-          <div>
-            <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-500 transition-colors">
-              New Portal
-            </p>
-            <p className="text-[11px] text-slate-400 mt-0.5">Custom website session</p>
-          </div>
-        </button>
-      </div>
+          <button
+            onClick={() => setFormState({ mode: "create" })}
+            className="glass-panel glass-card-hover p-4 flex flex-col items-start gap-2.5 active:scale-[0.99] transition-all text-left touch-manipulation group cursor-pointer"
+          >
+            <div className="w-9 h-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] text-[#1a1718] dark:text-slate-200 border border-black/[0.07] dark:border-white/[0.1] flex items-center justify-center shrink-0">
+              <Plus size={16} strokeWidth={1.6} />
+            </div>
+            <div>
+              <p className="text-[13.5px] font-medium text-[#1a1718] dark:text-slate-100">
+                New Portal
+              </p>
+              <p className="text-[11.5px] text-[#686d76] dark:text-slate-400 mt-0.5">Custom website session</p>
+            </div>
+          </button>
+        </div>
+      </section>
 
       {error && (
         <div className="rounded-2xl border border-red-400/40 bg-red-400/10 px-4 py-3 flex items-center gap-2 text-xs sm:text-sm text-red-600 dark:text-red-400 animate-fadeIn">
@@ -157,89 +159,95 @@ export default function WebSessionsTab() {
       )}
 
       {loading ? (
-        <div className="glass-panel rounded-2xl p-10 flex items-center justify-center gap-2 text-sm text-slate-400">
-          <Loader2 size={18} className="animate-spin text-brand-500" />
+        <div className="glass-panel p-10 flex items-center justify-center gap-2 text-[13px] text-[#686d76] dark:text-slate-400">
+          <Loader2 size={18} className="animate-spin text-[#2b6aa3]" />
           <span>{t("vault.webSessionsTab.loading")}</span>
         </div>
       ) : sessions.length === 0 ? (
-        <div className="glass-panel rounded-3xl p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-3 border border-slate-200/70 dark:border-white/10 shadow-sm">
-          <div className="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center mb-1">
-            <Globe size={26} />
+        <div className="glass-panel p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-3">
+          <div className="w-12 h-12 rounded-full bg-[#e7f2fb] dark:bg-[#46a5d8]/15 text-[#2b6aa3] dark:text-[#7cc2ec] flex items-center justify-center mb-1">
+            <Globe size={20} strokeWidth={1.6} />
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-800 dark:text-white">
+          <h3 className="text-[16px] font-medium text-[#1a1718] dark:text-white">
             {t("vault.webSessionsTab.empty")}
           </h3>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
+          <p className="text-[13px] text-[#686d76] dark:text-slate-400 max-w-md">
             Connect your WhatsApp Web, Telegram bot or account, or create a portal session to let AI agents automate actions in web apps.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
-          {sessions.map((session) => (
-            <div
-              key={session.id}
-              className="glass-panel p-4 rounded-2xl flex items-center justify-between gap-3 border border-slate-200/70 dark:border-white/10 shadow-xs hover:border-brand-500/30 transition-all"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 shrink-0">
-                  {isTelegramPersonal(session.app_name) || isTelegramBot(session.app_name) ? (
-                    <Send size={18} />
-                  ) : (
-                    <Globe size={18} />
-                  )}
+        <section className="flex flex-col gap-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="section-eyebrow">Active Browser & Messaging Sessions</span>
+            <span className="text-[11px] font-mono text-[#7a7f88] dark:text-slate-400">
+              {sessions.length}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+            {sessions.map((session) => (
+              <div
+                key={session.id}
+                className="glass-panel glass-card-hover p-4 flex items-center justify-between gap-3 transition-all"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#dceefb]/80 dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5] border border-[#b9cef8] dark:border-[#46a5d8]/25 shrink-0">
+                    {isTelegramPersonal(session.app_name) || isTelegramBot(session.app_name) ? (
+                      <Send size={15} strokeWidth={1.6} />
+                    ) : (
+                      <Globe size={15} strokeWidth={1.6} />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-medium text-[13.5px] truncate text-[#1a1718] dark:text-slate-100">
+                      {session.app_name}
+                    </p>
+                    <p
+                      className={`text-[11px] font-medium flex items-center gap-1.5 mt-0.5 ${session.status === "active"
+                        ? "text-emerald-700 dark:text-emerald-400"
+                        : "text-[#686d76] dark:text-slate-400"
+                        }`}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${session.status === "active" ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+                          }`}
+                      />
+                      <span>
+                        {session.status === "active"
+                          ? t("vault.webSessionsTab.activeSession")
+                          : session.status}
+                      </span>
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <p className="font-semibold text-xs sm:text-sm truncate text-slate-800 dark:text-slate-100">
-                    {session.app_name}
-                  </p>
-                  <p
-                    className={`text-[11px] font-semibold flex items-center gap-1 mt-0.5 ${
-                      session.status === "active"
-                        ? "text-emerald-600 dark:text-emerald-400"
-                        : "text-slate-400"
-                    }`}
-                  >
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full ${
-                        session.status === "active" ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
-                      }`}
-                    />
-                    <span>
-                      {session.status === "active"
-                        ? t("vault.webSessionsTab.activeSession")
-                        : session.status}
-                    </span>
-                  </p>
-                </div>
-              </div>
 
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  onClick={() => handleEdit(session)}
-                  title={
-                    isWhatsApp(session.app_name)
-                      ? t("vault.webSessionsTab.relinkWhatsApp")
-                      : isTelegramPersonal(session.app_name)
-                      ? t("vault.webSessionsTab.relinkTelegramAccount")
-                      : isTelegramBot(session.app_name)
-                      ? t("vault.webSessionsTab.relinkTelegramBot")
-                      : t("vault.webSessionsTab.editLoginDetails")
-                  }
-                  className="flex items-center justify-center w-10 h-10 rounded-xl text-slate-500 hover:text-brand-500 hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all touch-manipulation"
-                >
-                  <Pencil size={15} />
-                </button>
-                <button
-                  onClick={() => handleDisconnect(session)}
-                  title={t("vault.webSessionsTab.removeSession")}
-                  className="flex items-center justify-center w-10 h-10 rounded-xl text-slate-500 hover:text-red-500 hover:bg-red-500/10 active:scale-95 transition-all touch-manipulation"
-                >
-                  <Trash2 size={15} />
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    onClick={() => handleEdit(session)}
+                    title={
+                      isWhatsApp(session.app_name)
+                        ? t("vault.webSessionsTab.relinkWhatsApp")
+                        : isTelegramPersonal(session.app_name)
+                          ? t("vault.webSessionsTab.relinkTelegramAccount")
+                          : isTelegramBot(session.app_name)
+                            ? t("vault.webSessionsTab.relinkTelegramBot")
+                            : t("vault.webSessionsTab.editLoginDetails")
+                    }
+                    className="flex items-center justify-center w-9 h-9 rounded-full text-[#5c616b] dark:text-slate-400 hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-95 transition-all touch-manipulation cursor-pointer"
+                  >
+                    <Pencil size={14} strokeWidth={1.6} />
+                  </button>
+                  <button
+                    onClick={() => handleDisconnect(session)}
+                    title={t("vault.webSessionsTab.removeSession")}
+                    className="flex items-center justify-center w-9 h-9 rounded-full text-[#5c616b] dark:text-slate-400 hover:text-red-500 hover:bg-red-500/10 active:scale-95 transition-all touch-manipulation cursor-pointer"
+                  >
+                    <Trash2 size={14} strokeWidth={1.6} />
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </section>
       )}
 
       <WhatsAppQrModal open={qrOpen} onClose={() => setQrOpen(false)} onLinked={fetchSessions} />

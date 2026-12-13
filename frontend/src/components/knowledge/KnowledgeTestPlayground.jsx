@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Sparkles,
   HelpCircle,
   Mic,
   Send,
@@ -18,6 +17,7 @@ import { testKnowledgeQuery } from "../../api/knowledge";
 import { useSpeechRecognition } from "../../hooks/useSpeechRecognition";
 import { useVoiceLanguage } from "../../hooks/useVoiceLanguage";
 import VoiceLanguagePicker from "../shared/VoiceLanguagePicker";
+import VoxLogo from "../shared/VoxLogo";
 
 const SAMPLE_QUESTIONS = [
   "Can a customer get a refund after 10 days?",
@@ -80,23 +80,23 @@ export default function KnowledgeTestPlayground({ onNavigateToPillar }) {
   };
 
   return (
-    <div className="glass-panel p-4 sm:p-5 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm flex flex-col gap-4 bg-gradient-to-br from-white/90 via-slate-50/70 to-indigo-50/20 dark:from-slate-900/90 dark:via-slate-900/70 dark:to-indigo-950/20">
+    <div className="glass-panel p-4 sm:p-5 flex flex-col gap-4">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-xs shrink-0">
-            <Sparkles size={20} />
+          <div className="w-9 h-9 rounded-full bg-[#1a1718] dark:bg-white flex items-center justify-center text-white dark:text-[#111317] shrink-0">
+            <VoxLogo size={17} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+              <h3 className="font-medium text-[14.5px] tracking-[-0.015em] text-[#1a1718] dark:text-white">
                 Live Knowledge Playground
               </h3>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#dceefb]/80 dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5]">
                 Instant Verification
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-[12px] text-[#686d76] dark:text-slate-400 mt-0.5">
               Ask any customer question to verify how your AI agent will reply using your business rules.
             </p>
           </div>
@@ -107,8 +107,8 @@ export default function KnowledgeTestPlayground({ onNavigateToPillar }) {
 
       {/* Sample Query Chips */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-        <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 shrink-0 mr-1 flex items-center gap-1">
-          <HelpCircle size={12} /> Try:
+        <span className="text-[11px] font-medium text-[#7a7f88] shrink-0 mr-1 flex items-center gap-1">
+          <HelpCircle size={12} strokeWidth={1.6} /> Try:
         </span>
         {SAMPLE_QUESTIONS.map((sample, idx) => (
           <button
@@ -118,15 +118,15 @@ export default function KnowledgeTestPlayground({ onNavigateToPillar }) {
               setQuery(sample);
               handleRunQuery(sample);
             }}
-            className="text-[11px] font-medium px-2.5 py-1 rounded-xl bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-brand-500/50 hover:text-brand-600 dark:hover:text-brand-400 transition-all shrink-0 active:scale-95 touch-manipulation"
+            className="text-[11.5px] font-medium px-3 py-1 rounded-full glass text-[#4a4e57] dark:text-slate-300 hover:border-[#9abce8] hover:text-[#1a1718] dark:hover:text-white transition-all shrink-0 active:scale-95 touch-manipulation cursor-pointer"
           >
-            "{sample}"
+            {sample}
           </button>
         ))}
       </div>
 
       {/* Input Box */}
-      <div className="flex items-center gap-2 bg-white/80 dark:bg-black/30 border border-slate-200 dark:border-white/10 rounded-2xl p-1.5 focus-within:ring-2 focus-within:ring-brand-500/40 transition-all">
+      <div className="flex items-center gap-2 bg-white/80 dark:bg-black/25 border border-black/[0.09] dark:border-white/[0.1] rounded-full p-1.5 pl-4 focus-within:border-[#46a5d8] focus-within:ring-2 focus-within:ring-[#46a5d8]/20 transition-all">
         <input
           type="text"
           value={
@@ -137,7 +137,7 @@ export default function KnowledgeTestPlayground({ onNavigateToPillar }) {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleRunQuery()}
           placeholder="Ask a question (e.g. Can a customer return an item after 10 days?)"
-          className="flex-1 bg-transparent px-3 py-2 text-xs sm:text-sm outline-none placeholder-slate-400 dark:placeholder-slate-500"
+          className="flex-1 bg-transparent py-1.5 text-[13.5px] outline-none placeholder-[#8b9099] dark:placeholder-slate-500"
         />
 
         <button
@@ -145,24 +145,23 @@ export default function KnowledgeTestPlayground({ onNavigateToPillar }) {
           onClick={toggleRecording}
           disabled={!speechSupported || speechProcessing}
           aria-label="Dictate test question"
-          className={`flex items-center justify-center w-9 h-9 rounded-xl transition-all shrink-0 ${
-            isRecording
-              ? "bg-red-500 text-white animate-pulse"
+          className={`flex items-center justify-center w-8.5 h-8.5 rounded-full transition-all shrink-0 cursor-pointer ${isRecording
+              ? "bg-red-500 text-white"
               : speechProcessing
-              ? "bg-amber-500 text-white"
-              : "text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-brand-500"
-          }`}
+                ? "bg-amber-500 text-white"
+                : "text-[#5c616b] dark:text-slate-400 hover:bg-black/[0.04] dark:hover:bg-white/10 hover:text-[#1a1718]"
+            }`}
         >
-          {speechProcessing ? <Loader2 size={16} className="animate-spin" /> : <Mic size={16} />}
+          {speechProcessing ? <Loader2 size={15} className="animate-spin" /> : <Mic size={15} strokeWidth={1.6} />}
         </button>
 
         <button
           type="button"
           onClick={() => handleRunQuery()}
           disabled={loading || !query.trim()}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs sm:text-sm shadow-xs transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 active:scale-95"
+          className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 text-white dark:text-[#111317] font-medium text-[12.5px] transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 active:scale-95 min-h-[34px] cursor-pointer"
         >
-          {loading ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
+          {loading ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} strokeWidth={1.6} />}
           <span>Ask AI</span>
         </button>
       </div>
@@ -178,11 +177,10 @@ export default function KnowledgeTestPlayground({ onNavigateToPillar }) {
         <div className="glass-panel p-4 rounded-2xl border border-slate-200/90 dark:border-white/15 flex flex-col gap-3 animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span
-              className={`text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1.5 ${
-                result.grounded
+              className={`text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1.5 ${result.grounded
                   ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
                   : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20"
-              }`}
+                }`}
             >
               {result.grounded ? (
                 <>

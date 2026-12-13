@@ -88,7 +88,7 @@ export default function WhatsAppQrModal({ open, onClose, onLinked }) {
     stopPolling();
     if (sessionIdRef.current && status !== "linked") {
       // Best-effort cleanup of the server-side browser session — don't block closing on it.
-      cancelWhatsAppQrSession(sessionIdRef.current).catch(() => {});
+      cancelWhatsAppQrSession(sessionIdRef.current).catch(() => { });
     }
     sessionIdRef.current = null;
     onClose();
@@ -104,10 +104,10 @@ export default function WhatsAppQrModal({ open, onClose, onLinked }) {
           <h2 className="font-semibold">{t("vault.whatsappModal.title")}</h2>
           <button
             onClick={handleClose}
-            className="flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:bg-slate-900/5 dark:hover:bg-white/5"
+            className="flex items-center justify-center w-8 h-8 rounded-full text-[#686d76] hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
             aria-label={t("common.close")}
           >
-            <X size={18} />
+            <X size={16} strokeWidth={1.6} />
           </button>
         </div>
 
@@ -129,9 +129,9 @@ export default function WhatsAppQrModal({ open, onClose, onLinked }) {
             <p className="text-xs text-slate-500 dark:text-slate-400 text-center">{error}</p>
             <button
               onClick={startSession}
-              className="flex items-center gap-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium px-4 py-2 transition-colors"
+              className="flex items-center gap-1.5 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 text-white dark:text-[#111317] text-[12.5px] font-medium px-4 py-2 transition-all cursor-pointer"
             >
-              <RefreshCw size={14} />
+              <RefreshCw size={13} strokeWidth={1.6} />
               {t("vault.whatsappModal.tryAgain")}
             </button>
           </div>

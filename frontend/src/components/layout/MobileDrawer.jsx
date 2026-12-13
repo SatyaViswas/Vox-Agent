@@ -1,11 +1,8 @@
 import { NavLink } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { Bot, Brain, Globe, KeyRound, Moon, Notebook, Settings, Sparkles, Sun, X, Zap } from "lucide-react";
-import { useTheme } from "../../context/ThemeContext";
-import { useLanguage } from "../../context/LanguageContext";
+import { Bot, Brain, KeyRound, Notebook, Settings, X, Zap } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useSettings } from "../../context/SettingsContext";
-import { LANGUAGES } from "../../i18n/languages";
+import VoxLogo from "../shared/VoxLogo";
 
 const ALL_NAV_LINKS = [
   { to: "/studio", label: "Agent Studio", desc: "Voice workflow creation", icon: Zap },
@@ -16,10 +13,7 @@ const ALL_NAV_LINKS = [
 ];
 
 export default function MobileDrawer({ open, onClose }) {
-  const { t } = useTranslation();
-  const { theme, toggleTheme } = useTheme();
-  const { siteLanguage, setSiteLanguage } = useLanguage();
-  const { isAuthenticated, isGuest } = useAuth();
+  const { isAuthenticated } = useAuth();
   const { openSettings } = useSettings();
 
   return (
@@ -36,16 +30,16 @@ export default function MobileDrawer({ open, onClose }) {
 
       {/* Slide-in native drawer */}
       <div
-        className={`absolute top-0 right-0 h-full w-[85%] max-w-xs bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-white/10 p-5 text-slate-900 dark:text-white flex flex-col justify-between transition-transform duration-300 shadow-2xl pt-[max(env(safe-area-inset-top),1.25rem)] pb-[max(env(safe-area-inset-bottom),1.25rem)] ${
+        className={`absolute top-0 right-0 h-full w-[85%] max-w-xs bg-[#fafafa] dark:bg-[#14171d] border-l border-black/[0.08] dark:border-white/10 p-5 text-[#1a1718] dark:text-white flex flex-col justify-between transition-transform duration-300 shadow-2xl pt-[max(env(safe-area-inset-top),1.25rem)] pb-[max(env(safe-area-inset-bottom),1.25rem)] ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div>
           {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-white/10">
+          <div className="flex items-center justify-between pb-4 border-b border-black/[0.07] dark:border-white/10">
             <div className="flex items-center gap-2.5">
-              <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white shadow-md">
-                <Sparkles size={18} />
+              <div className="flex items-center justify-center w-9 h-9 rounded-full bg-[#1a1718] dark:bg-white text-white dark:text-[#111317] shadow-xs">
+                <VoxLogo size={18} />
               </div>
               <div>
                 <span className="font-semibold text-base tracking-tight block text-slate-900 dark:text-white">

@@ -55,10 +55,10 @@ export default function WebhookFormModal({ open, mode, initialName, onClose, onS
           <button
             type="button"
             onClick={onClose}
-            className="flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:bg-slate-900/5 dark:hover:bg-white/5"
+            className="flex items-center justify-center w-8 h-8 rounded-full text-[#686d76] hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
             aria-label={t("common.close")}
           >
-            <X size={18} />
+            <X size={16} strokeWidth={1.6} />
           </button>
         </div>
 
@@ -112,9 +112,9 @@ export default function WebhookFormModal({ open, mode, initialName, onClose, onS
         <button
           type="submit"
           disabled={saving}
-          className="flex items-center justify-center gap-2 rounded-lg bg-brand-500 hover:bg-brand-600 disabled:opacity-60 text-white text-sm font-medium py-2.5 transition-colors"
+          className="flex items-center justify-center gap-2 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 disabled:opacity-60 text-white dark:text-[#111317] text-[13px] font-medium py-2.5 transition-all cursor-pointer"
         >
-          {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
+          {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} strokeWidth={1.6} />}
           {saving ? t("vault.webhookModal.saving") : t("vault.webhookModal.save")}
         </button>
       </form>

@@ -9,7 +9,6 @@ import {
   Plus,
   Radio,
   Search,
-  Sparkles,
   Webhook,
   X,
   Zap,
@@ -27,6 +26,7 @@ import {
   updateAgentSchedule,
 } from "../api/agents";
 import { useNotificationStore } from "../store/notificationStore";
+import VoxLogo from "../components/shared/VoxLogo";
 import AgentCard from "../components/agents/AgentCard";
 import EditAgentDrawer from "../components/agents/EditAgentDrawer";
 import HistoryModal from "../components/agents/HistoryModal";
@@ -156,7 +156,7 @@ export default function MyAgents() {
           setListeningStatus((prev) => ({ ...prev, ...res.statuses }));
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const fetchAgents = useCallback(async () => {
@@ -215,8 +215,8 @@ export default function MyAgents() {
       activeTab === "scheduled"
         ? a.trigger_type === "scheduled"
         : activeTab === "event"
-        ? a.trigger_type === "event_trigger"
-        : a.trigger_type !== "scheduled" && a.trigger_type !== "event_trigger"
+          ? a.trigger_type === "event_trigger"
+          : a.trigger_type !== "scheduled" && a.trigger_type !== "event_trigger"
     );
     return {
       all: tabAgents.length,
@@ -232,8 +232,8 @@ export default function MyAgents() {
           activeTab === "scheduled"
             ? a.trigger_type === "scheduled"
             : activeTab === "event"
-            ? a.trigger_type === "event_trigger"
-            : a.trigger_type !== "scheduled" && a.trigger_type !== "event_trigger";
+              ? a.trigger_type === "event_trigger"
+              : a.trigger_type !== "scheduled" && a.trigger_type !== "event_trigger";
         return (
           matchesTab &&
           (statusFilter === "all" || a.status === statusFilter) &&
@@ -284,7 +284,7 @@ export default function MyAgents() {
 
     try {
       if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission().catch(() => {});
+        Notification.requestPermission().catch(() => { });
       }
 
       await executeAgent(agent.id, userId);
@@ -433,34 +433,44 @@ export default function MyAgents() {
       </div>
 
       {/* 2. Desktop Controls (>= sm) */}
-      <div className="hidden sm:flex flex-col gap-4">
-        {/* Top Header - Quick Action Banner */}
+      <div className="hidden sm:flex flex-col gap-4 max-w-[1360px] mx-auto w-full">
+        {/* Top Header */}
         <div className="flex items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight">{t("myAgents.title")}</h1>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400">
+              <h2 className="text-[20px] font-normal tracking-[-0.02em] text-[#1a1718] dark:text-slate-100">
+                {t("myAgents.title")}
+              </h2>
+              <span className="text-[11.5px] font-medium font-mono px-2.5 py-0.5 rounded-full bg-[#dceefb]/80 dark:bg-[#46a5d8]/15 text-[#1e5587] dark:text-[#8fd0f5]">
                 {agents.length}
               </span>
             </div>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-[13px] text-[#686d76] dark:text-slate-400 mt-0.5">
               {t("myAgents.subtitle")}
             </p>
           </div>
 
           <button
             onClick={() => navigate("/studio")}
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-indigo-600 hover:from-brand-600 hover:to-indigo-700 active:scale-95 text-white text-sm font-semibold px-4 py-2.5 shadow-sm shadow-brand-500/25 transition-all touch-manipulation min-h-[42px]"
+            className="flex items-center gap-2 rounded-full bg-[#1a1718] dark:bg-white hover:opacity-90 active:scale-95 text-white dark:text-[#111317] text-[12.5px] font-medium px-4.5 min-h-[38px] transition-all touch-manipulation cursor-pointer"
           >
-            <Plus size={16} />
+            <Plus size={15} strokeWidth={1.6} />
             <span>{t("myAgents.newAgent")}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#7ec8f2] dark:bg-[#2b6aa3]" />
           </button>
         </div>
 
-        {/* Voice Search Bar & Controls */}
-        <div className="flex flex-col gap-3">
+        {/* Filter & Trigger Views Section Well */}
+        <section className="surface-well p-4 flex flex-col gap-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="section-eyebrow">Search & Trigger Views</span>
+            <span className="text-[11px] font-mono text-[#7a7f88] dark:text-slate-400">
+              {filteredAgents.length} / {agents.length} shown
+            </span>
+          </div>
+
           <div className="relative flex items-center w-full">
-            <Search size={18} className="absolute left-3.5 text-slate-400 pointer-events-none" />
+            <Search size={16} strokeWidth={1.6} className="absolute left-3.5 text-[#7a7f88] pointer-events-none z-10" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -469,46 +479,44 @@ export default function MyAgents() {
                   ? interimTranscript || "Listening for agent name or command..."
                   : t("myAgents.searchPlaceholder")
               }
-              className={`w-full rounded-2xl border bg-white/70 dark:bg-black/20 pl-10 pr-24 py-3 text-sm outline-none transition-all shadow-xs ${
-                isVoiceSearching
-                  ? "border-emerald-500 ring-2 ring-emerald-500/30 text-emerald-600 dark:text-emerald-400"
-                  : "border-slate-300/70 dark:border-white/15 focus:ring-2 focus:ring-brand-400/50"
-              }`}
+              className={`w-full rounded-2xl glass-panel pl-10 pr-24 py-2.5 text-[13.5px] outline-none transition-all min-h-[44px] ${isVoiceSearching
+                  ? "border-emerald-500 ring-2 ring-emerald-500/25 text-emerald-700 dark:text-emerald-400"
+                  : "focus:border-[#7fb5e8] dark:focus:border-[#46a5d8]/50"
+                }`}
             />
             <div className="absolute right-2 flex items-center gap-1">
               {search && (
                 <button
                   onClick={() => setSearch("")}
-                  className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 active:scale-95 transition-all"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-[#7a7f88] hover:text-[#1a1718] dark:hover:text-slate-200 active:scale-95 transition-all cursor-pointer"
                   aria-label="Clear search"
                 >
-                  <X size={16} />
+                  <X size={15} strokeWidth={1.6} />
                 </button>
               )}
               <button
                 onClick={() => toggleVoiceSearch()}
-                className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all active:scale-95 ${
-                  isVoiceSearching
-                    ? "bg-emerald-500 text-white animate-pulse shadow-sm shadow-emerald-500/40"
+                className={`w-8.5 h-8.5 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer ${isVoiceSearching
+                    ? "bg-emerald-500 text-white animate-voice-glow"
                     : isVoiceProcessing
-                    ? "bg-brand-500/20 text-brand-500"
-                    : "text-slate-500 hover:text-brand-500 hover:bg-slate-900/5 dark:hover:bg-white/5"
-                }`}
+                      ? "bg-[#dceefb] text-[#2b6aa3]"
+                      : "text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
+                  }`}
                 title="Voice search with Gnani Prisma"
                 aria-label="Voice search with Gnani Prisma"
               >
                 {isVoiceProcessing ? (
-                  <Loader2 size={16} className="animate-spin" />
+                  <Loader2 size={15} className="animate-spin" />
                 ) : (
-                  <Mic size={17} className={isVoiceSearching ? "animate-bounce" : ""} />
+                  <Mic size={15} strokeWidth={1.6} />
                 )}
               </button>
             </div>
           </div>
 
-          {/* Tab Switcher & Status Filter Bar */}
-          <div className="flex items-center justify-between gap-2.5">
-            <div className="inline-flex glass-panel p-1 rounded-2xl gap-1 overflow-x-auto no-scrollbar shrink-0">
+          {/* Segmented Tab Switcher & Status Filter Bar */}
+          <div className="flex items-center justify-between gap-2.5 flex-wrap">
+            <div className="inline-flex glass-pill-rail p-1 rounded-full gap-1 overflow-x-auto no-scrollbar shrink-0">
               {TAB_DEFS.map(({ id, labelKey, icon: Icon }) => {
                 const count = tabCounts[id] || 0;
                 const isSelected = activeTab === id;
@@ -516,18 +524,18 @@ export default function MyAgents() {
                   <button
                     key={id}
                     onClick={() => setActiveTab(id)}
-                    className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-all touch-manipulation min-h-[38px] ${
-                      isSelected
-                        ? "bg-brand-500 text-white shadow-sm"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5"
-                    }`}
+                    className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium whitespace-nowrap transition-all touch-manipulation min-h-[34px] cursor-pointer ${isSelected
+                        ? "bg-[#dceefb]/90 dark:bg-[#46a5d8]/20 text-[#1e5587] dark:text-[#8fd0f5] shadow-[inset_0_0_0_1px_rgba(70,165,216,0.22)]"
+                        : "text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.05]"
+                      }`}
                   >
-                    <Icon size={14} className={isSelected ? "text-white" : "text-brand-500"} />
+                    <Icon size={13} strokeWidth={1.6} />
                     <span>{t(labelKey)}</span>
                     <span
-                      className={`text-[11px] px-1.5 py-0.2 rounded-full font-mono ${
-                        isSelected ? "bg-white/20 text-white" : "bg-slate-200/60 dark:bg-white/10 text-slate-500"
-                      }`}
+                      className={`text-[11px] px-1.5 py-0.2 rounded-full font-mono tabular-nums ${isSelected
+                          ? "bg-white/70 dark:bg-white/10 text-[#1e5587] dark:text-[#8fd0f5]"
+                          : "bg-black/[0.05] dark:bg-white/[0.08] text-[#686d76] dark:text-slate-400"
+                        }`}
                     >
                       {count}
                     </span>
@@ -536,7 +544,7 @@ export default function MyAgents() {
               })}
             </div>
 
-            <div className="inline-flex glass-panel p-1 rounded-2xl gap-1 overflow-x-auto no-scrollbar">
+            <div className="inline-flex glass-pill-rail p-1 rounded-full gap-1 overflow-x-auto no-scrollbar">
               {STATUS_FILTERS.map((s) => {
                 const count = statusCounts[s] || 0;
                 const isSelected = statusFilter === s;
@@ -544,17 +552,15 @@ export default function MyAgents() {
                   <button
                     key={s}
                     onClick={() => setStatusFilter(s)}
-                    className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold capitalize transition-all touch-manipulation min-h-[36px] ${
-                      isSelected
-                        ? "bg-brand-500 text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5"
-                    }`}
+                    className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-medium capitalize transition-all touch-manipulation min-h-[32px] cursor-pointer ${isSelected
+                        ? "bg-[#1a1718] dark:bg-white text-white dark:text-[#111317]"
+                        : "text-[#5c616b] dark:text-slate-300 hover:text-[#1a1718] dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.05]"
+                      }`}
                   >
                     <span>{t(`common.${s}`)}</span>
                     <span
-                      className={`text-[10px] font-mono px-1 rounded-full ${
-                        isSelected ? "bg-white/20 text-white" : "text-slate-400"
-                      }`}
+                      className={`text-[10.5px] font-mono tabular-nums px-1 rounded-full ${isSelected ? "opacity-80" : "text-[#7a7f88]"
+                        }`}
                     >
                       {count}
                     </span>
@@ -563,67 +569,67 @@ export default function MyAgents() {
               })}
             </div>
           </div>
-        </div>
+        </section>
       </div>
 
       {actionError && (
-        <div className="rounded-2xl border border-red-400/40 bg-red-400/10 px-4 py-3 flex items-center gap-2 text-xs sm:text-sm text-red-600 dark:text-red-400 animate-fadeIn">
-          <AlertCircle size={16} className="shrink-0" />
+        <div className="rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 flex items-center gap-2 text-[12.5px] text-red-700 dark:text-red-400 animate-fade-in">
+          <AlertCircle size={15} className="shrink-0" />
           <span>{actionError}</span>
         </div>
       )}
 
       {/* Main Agent Feed */}
       {loading ? (
-        <div className="glass-panel rounded-2xl p-12 flex flex-col items-center justify-center gap-3 text-sm text-slate-400">
-          <Loader2 size={24} className="animate-spin text-brand-500" />
+        <div className="glass-panel p-12 flex flex-col items-center justify-center gap-2.5 text-[13px] text-[#686d76] dark:text-slate-400">
+          <Loader2 size={20} className="animate-spin text-[#2b6aa3] dark:text-[#7cc2ec]" />
           <span>{t("myAgents.loadingAgents")}</span>
         </div>
       ) : loadError ? (
-        <div className="rounded-2xl border border-red-400/40 bg-red-400/10 p-6 flex flex-col items-center justify-center gap-3 text-center text-red-600 dark:text-red-400">
-          <AlertCircle size={28} />
-          <p className="text-sm font-semibold">{loadError}</p>
+        <div className="glass-panel border-red-400/30 p-6 flex flex-col items-center justify-center gap-3 text-center text-red-600 dark:text-red-400">
+          <AlertCircle size={24} />
+          <p className="text-[13.5px] font-medium">{loadError}</p>
           <button
             onClick={fetchAgents}
-            className="px-4 py-2 rounded-xl bg-red-500 text-white text-xs font-semibold hover:bg-red-600 transition-colors"
+            className="px-4 py-2 rounded-full bg-red-600 text-white text-[12px] font-medium hover:bg-red-700 transition-colors cursor-pointer"
           >
             Retry
           </button>
         </div>
       ) : filteredAgents.length === 0 ? (
-        <div className="glass-panel rounded-3xl p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-3 border border-slate-200/70 dark:border-white/10 shadow-sm">
-          <div className="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center mb-1">
-            {search ? <Search size={26} /> : <Sparkles size={26} />}
+        <div className="glass-panel p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-3">
+          <div className="w-12 h-12 rounded-full bg-[#e7f2fb] dark:bg-[#46a5d8]/15 text-[#2b6aa3] dark:text-[#7cc2ec] flex items-center justify-center mb-1">
+            {search ? <Search size={20} strokeWidth={1.6} /> : <VoxLogo size={22} />}
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-800 dark:text-white">
+          <h3 className="text-[16px] font-medium text-[#1a1718] dark:text-white">
             {search
               ? `No agents found matching "${search}"`
               : agents.length === 0
-              ? "No Agents Created Yet"
-              : t("myAgents.noAgents")}
+                ? "No Agents Created Yet"
+                : t("myAgents.noAgents")}
           </h3>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
+          <p className="text-[13px] text-[#686d76] dark:text-slate-400 max-w-md">
             {search
-              ? "Try clearing your search or tap the 🎙️ mic to search for another workflow or trigger."
+              ? "Try clearing your search or tap the mic to search for another workflow or trigger."
               : agents.length === 0
-              ? "Create your first voice-directed AI agent in seconds. Speak your workflow prompt and let VoxAgent build it for you."
-              : "No workflows match the active tab and status filters. Try selecting 'All' or switch tabs."}
+                ? "Create your first voice-directed AI agent in seconds. Speak your workflow prompt and let VoxAgent build it for you."
+                : "No workflows match the active tab and status filters. Try selecting 'All' or switch tabs."}
           </p>
 
           <div className="flex items-center gap-2 mt-2 flex-wrap justify-center">
             {search ? (
               <button
                 onClick={() => setSearch("")}
-                className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 text-xs font-semibold hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all"
+                className="px-4 py-2 rounded-full border border-black/[0.1] dark:border-white/[0.15] text-[12.5px] font-medium hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-95 transition-all cursor-pointer"
               >
                 Clear Search
               </button>
             ) : agents.length === 0 ? (
               <button
                 onClick={() => navigate("/studio")}
-                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-indigo-600 px-5 py-3 text-white text-xs sm:text-sm font-semibold shadow-md shadow-brand-500/25 active:scale-95 transition-all touch-manipulation min-h-[44px]"
+                className="flex items-center gap-2 rounded-full bg-[#1a1718] dark:bg-white px-5 py-2.5 text-white dark:text-[#111317] text-[13px] font-medium active:scale-95 transition-all touch-manipulation cursor-pointer"
               >
-                <Plus size={16} />
+                <Plus size={15} strokeWidth={1.6} />
                 <span>Build with Voice Studio</span>
               </button>
             ) : (
@@ -632,7 +638,7 @@ export default function MyAgents() {
                   setStatusFilter("all");
                   setSearch("");
                 }}
-                className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 text-xs font-semibold hover:bg-slate-900/5 dark:hover:bg-white/5 active:scale-95 transition-all"
+                className="px-4 py-2 rounded-full border border-black/[0.1] dark:border-white/[0.15] text-[12.5px] font-medium hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-95 transition-all cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -662,24 +668,32 @@ export default function MyAgents() {
           </div>
 
           {/* Desktop Responsive Grid Feed (>= sm) */}
-          <div className="hidden sm:grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
-            {filteredAgents.map((agent) => (
-              <AgentCard
-                key={agent.id}
-                agent={agent}
-                lastRun={lastRuns[agent.id]}
-                lastRunLoading={lastRunsLoading && !(agent.id in lastRuns)}
-                isRunning={runningIds.has(agent.id)}
-                isListening={listeningStatus[agent.id]?.listening}
-                listeningReason={listeningStatus[agent.id]?.reason}
-                onToggleStatus={handleToggleStatus}
-                onRunNow={handleRunNow}
-                onEdit={setEditingAgent}
-                onViewHistory={setHistoryAgent}
-                onDelete={handleDelete}
-              />
-            ))}
-          </div>
+          <section className="hidden sm:flex flex-col gap-3">
+            <div className="flex items-center justify-between px-1">
+              <span className="section-eyebrow">Configured Workflows</span>
+              <span className="text-[11px] font-mono text-[#7a7f88] dark:text-slate-400">
+                {filteredAgents.length} {filteredAgents.length === 1 ? "agent" : "agents"}
+              </span>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+              {filteredAgents.map((agent) => (
+                <AgentCard
+                  key={agent.id}
+                  agent={agent}
+                  lastRun={lastRuns[agent.id]}
+                  lastRunLoading={lastRunsLoading && !(agent.id in lastRuns)}
+                  isRunning={runningIds.has(agent.id)}
+                  isListening={listeningStatus[agent.id]?.listening}
+                  listeningReason={listeningStatus[agent.id]?.reason}
+                  onToggleStatus={handleToggleStatus}
+                  onRunNow={handleRunNow}
+                  onEdit={setEditingAgent}
+                  onViewHistory={setHistoryAgent}
+                  onDelete={handleDelete}
+                />
+              ))}
+            </div>
+          </section>
         </>
       )}
 
